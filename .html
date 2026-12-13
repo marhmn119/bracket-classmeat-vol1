@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnament Classmeat SMAN 68 JAKARTA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#090a0c',
+                            panel: '#121317',
+                            card: '#1b1d23',
+                            header: '#22242c',
+                            border: '#2c2f3a',
+                            orange: '#ff6a00',
+                            amber: '#ff8c00',
+                            muted: '#8b909a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body {
+            background-color: #090a0c;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Orange Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101115;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff6a00;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff8800;
+        }
+
+        /* Glowing Effects */
+        .orange-glow {
+            box-shadow: 0 0 18px rgba(255, 106, 0, 0.35), inset 0 0 8px rgba(255, 106, 0, 0.15);
+        }
+        .orange-glow-strong {
+            box-shadow: 0 0 28px rgba(255, 106, 0, 0.55);
+        }
+        .trophy-halo {
+            background: radial-gradient(circle, rgba(255, 106, 0, 0.28) 0%, rgba(255, 106, 0, 0) 72%);
+        }
+
+        /* Bracket Card Styles */
+        .match-card {
+            background: #1e2027;
+            border: 1.5px solid #2e323d;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.22s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+        .match-card:hover {
+            border-color: #52586a;
+            transform: translateY(-1px);
+        }
+        .match-card.active-glow {
+            border: 1.5px solid #ff7300;
+            box-shadow: 0 0 16px rgba(255, 115, 0, 0.38);
+        }
+        .match-card.search-match {
+            border: 2px solid #00f0ff;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.55);
+        }
+
+        .match-header {
+            background: #181a20;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #282b34;
+            color: #7e8490;
+        }
+
+        .team-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 30px;
+            padding-left: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #7c828f;
+            background: #23262e;
+            border-bottom: 1px solid #2c303a;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .team-row:last-child {
+            border-bottom: none;
+        }
+        .team-name-input {
+            width: calc(100% - 30px);
+            min-width: 0;
+            height: 24px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #f8fafc;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .team-name-input::placeholder {
+            color: #7c828f;
+        }
+        .team-row:hover {
+            background: #2b2f3a;
+            color: #d0d5e0;
+        }
+        .team-row.read-only {
+            cursor: default;
+        }
+
+        /* Winner Row Variants */
+        .team-row.winner-white {
+            background: #4e3422;
+            color: #ffffff;
+            font-weight: 800;
+        }
+        .team-row.winner-orange {
+            background: #4e3422;
+            color: #ff9429;
+            font-weight: 800;
+        }
+
+        .score-box {
+            width: 28px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            background: #2b2e38;
+            color: #7c828f;
+            border-left: 1px solid #343844;
+        }
+        .team-row.winner-white .score-box,
+        .team-row.winner-orange .score-box {
+            background: #ff7700;
+            color: #ffffff;
+            font-weight: 900;
+            border-left-color: #ff9429;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR (Tombol Salin Kode sudah dihapus) -->
+<nav class="sticky top-0 z-40 bg-[#0e1013]/95 backdrop-blur-md border-b border-[#1f2128] px-4 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('hub')">
+            <div class="w-9 h-9 rounded-lg bg-[#1d1510] border border-[#4a2c15] flex items-center justify-center text-[#ff7300] shadow-md">
+                <i class="fa-solid fa-trophy text-sm"></i>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold tracking-wide text-sm text-white">CHAMPIONSHIP</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#29190d] text-[#ff7b00] border border-[#522f14]">MLBB CLASSMEAT VOL.1</span>
+                </div>
+                <p class="text-[11px] text-cyber-muted">Turnamen Mobile Legends (MLBB)</p>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex items-center gap-1.5 bg-[#15171b] p-1 rounded-xl border border-[#25272e]">
+            <button id="nav-hub" onclick="switchView('hub')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 bg-[#ff6a00] text-white shadow">
+                <i class="fa-solid fa-house"></i>
+                <span>Menu Utama</span>
+            </button>
+            <button id="nav-bracket" onclick="switchView('bracket')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>Bagan Pertandingan</span>
+            </button>
+        </div>
+
+        <!-- Sound & Admin Panel Trigger -->
+        <div class="flex items-center gap-2">
+            <span id="access-mode-label" class="text-[10px] font-bold text-cyber-muted">ADMIN</span>
+            <button id="admin-login-button" onclick="openAdminLogin()" class="hidden px-3.5 py-1.5 rounded-lg bg-[#2a170c] hover:bg-[#382112] border border-[#593318] text-xs font-bold text-[#ff8c00] transition">Masuk Admin</button>
+            <button id="admin-logout-button" onclick="logoutAdmin()" class="hidden px-3.5 py-1.5 rounded-lg bg-[#1f222b] hover:bg-[#2a2e3a] border border-[#343846] text-xs font-bold text-gray-300 transition">Keluar Admin</button>
+            <button onclick="openAdminChatPanel()" class="admin-only px-3.5 py-1.5 rounded-lg bg-[#2a170c] hover:bg-[#382112] border border-[#593318] text-xs font-bold text-[#ff8c00] flex items-center gap-2 transition shadow" title="Panel Admin Live Chat">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Admin Chat</span>
+                <span id="unread-badge" class="hidden px-1.5 py-0.2 bg-rose-500 text-white rounded-full text-[10px]">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: TOURNAMENT HUB (SEPERTI GAMBAR PERTAMA)           -->
+    <!-- ========================================================= -->
+    <main id="view-hub" class="flex-grow flex items-center justify-center p-4 sm:p-8">
+        <div class="w-full max-w-[440px] bg-[#0f1013] border border-[#1d1f26] rounded-[28px] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="trophy-halo w-48 h-48 rounded-full absolute -top-10 left-1/2 -translate-x-1/2 pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center mb-7">
+                <div class="w-20 h-20 rounded-2xl bg-[#19120c] border border-[#3d2613] flex items-center justify-center mb-5 shadow-[0_0_30px_rgba(255,106,0,0.28)]">
+                    <i class="fa-solid fa-trophy text-3xl text-[#ff6a00]"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2.5">MLBB CLASSMEAT VOL.1</h1>
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#19120d] border border-[#422813] text-[#ff7300] text-[11px] font-extrabold tracking-wider uppercase">
+                    <i class="fa-solid fa-bolt text-[10px]"></i> BERLANGSUNG
+                </div>
+            </div>
+
+            <!-- Menu Cards -->
+            <div class="space-y-3.5 relative z-10">
+                <button onclick="switchView('bracket')" class="w-full group bg-[#141519] hover:bg-[#191b21] border border-[#22252d] hover:border-[#ff6a00]/50 rounded-2xl p-4 flex items-center justify-between transition-all duration-200">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-[#21160e] border border-[#3a2414] flex items-center justify-center text-[#ff6a00] group-hover:scale-105 transition">
+                            <i class="fa-solid fa-sitemap text-sm"></i>
+                        </div>
+                        <span class="font-bold text-sm text-white">Lihat Bagan Pertandingan</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-gray-500 group-hover:text-[#ff6a00] group-hover:translate-x-0.5 transition"></i>
+                </button>
+
+                <button onclick="openRulesModal()" class="w-full group bg-[#141519] hover:bg-[#191b21] border border-[#22252d] hover:border-[#ff6a00]/50 rounded-2xl p-4 flex items-center justify-between transition-all duration-200">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-[#21160e] border border-[#3a2414] flex items-center justify-center text-[#ff6a00] group-hover:scale-105 transition">
+                            <i class="fa-solid fa-file-lines text-sm"></i>
+                        </div>
+                        <span class="font-bold text-sm text-white">Lihat Rules Turnamen</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-gray-500 group-hover:text-[#ff6a00] group-hover:translate-x-0.5 transition"></i>
+                </button>
+
+                <button onclick="openReportModal()" class="admin-only w-full group bg-[#19150d] hover:bg-[#221c10] border border-[#4c3814] hover:border-[#ff9900] rounded-2xl p-4 flex items-center justify-between transition-all duration-200">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-[#2b200e] border border-[#4f3915] flex items-center justify-center text-[#ffae00] group-hover:scale-105 transition">
+                            <i class="fa-solid fa-trophy text-sm"></i>
+                        </div>
+                        <span class="font-bold text-sm text-white">Laporkan Hasil Laga</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#ffae00] group-hover:translate-x-0.5 transition"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: BAGAN PERTANDINGAN (SEPERTI GAMBAR KEDUA)         -->
+    <!-- ========================================================= -->
+    <section id="view-bracket" class="hidden flex-grow flex flex-col bg-[#0b0c0e]">
+        <!-- Top Sub-Header MLBB CLASSMEAT VOL.1 -->
+        <div class="max-w-[1640px] w-full mx-auto px-4 pt-4 pb-2">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="switchView('hub')" class="px-4 py-1.5 rounded-full bg-[#1a1c22] hover:bg-[#23262e] border border-[#2d303b] text-xs font-semibold text-gray-300 flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-chevron-left text-[10px]"></i> Kembali
+                </button>
+                <h1 class="text-base sm:text-xl font-black tracking-wider text-white uppercase">MLBB CLASSMEAT VOL.1</h1>
+                <button onclick="openRulesModal()" class="px-3.5 py-1.5 rounded-full bg-[#2b1c0e] hover:bg-[#392512] border border-[#5c3918] text-xs font-bold text-[#ff9900] flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-circle-info"></i> Panduan
+                </button>
+            </div>
+
+            <!-- Glowing Orange Search Bar & Lapor Win Button -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4">
+                <div class="relative flex-grow">
+                    <input
+                        id="bracketSearchInput"
+                        type="text"
+                        oninput="handleSearchTeam(this.value)"
+                        placeholder="Cari nama tim / peserta di sini..."
+                        class="w-full bg-[#0e0f12] border-2 border-[#ff6a00] orange-glow rounded-xl py-3 pl-4 pr-11 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#ff9429] transition"
+                    >
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-300 text-base"></i>
+                </div>
+                <button onclick="openReportModal()" class="admin-only px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff7b00] to-[#e65c00] hover:from-[#ff8c00] hover:to-[#ff6a00] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,106,0,0.45)] shrink-0 transition">
+                    <i class="fa-solid fa-trophy"></i> Lapor Win
+                </button>
+            </div>
+
+            <!-- Helper Interactive Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#12141a] border border-[#22252f] rounded-xl px-3.5 py-2 mb-3 text-xs">
+                <div class="flex items-center gap-2 text-gray-300">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#ff6a00]"></span>
+                    <span>💡 <strong>Penonton:</strong> Bagan dapat dilihat tanpa login. Hanya admin yang dapat mengubah hasil pertandingan.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="viewer-login-button" onclick="openAdminLogin()" class="px-2.5 py-1 rounded-lg bg-[#29190d] hover:bg-[#38230f] text-[#ff9d42] border border-[#593318] font-bold transition">
+                        <i class="fa-solid fa-user-shield mr-1"></i> Masuk Admin
+                    </button>
+                    <button onclick="openTeamListModal()" class="admin-only px-2.5 py-1 rounded-lg bg-[#ff6a00] hover:bg-[#ff8000] text-white border border-[#ff8c00] font-bold transition">
+                        <i class="fa-solid fa-users mr-1"></i> Isi 24 Tim Manual
+                    </button>
+                    <button onclick="resetBracketResultsOnly()" class="admin-only px-2.5 py-1 rounded-lg bg-[#1d2028] hover:bg-[#272b36] text-gray-300 border border-[#333846] font-semibold transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Skor Ke 0
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-[#121317] border border-[#23262f] rounded-2xl p-3.5 mb-4">
+                <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-3 items-start">
+                    <label class="text-xs font-extrabold text-white">
+                        Cabang Turnamen
+                        <div id="sport-select" class="mt-2 w-full bg-[#1b1e26] border border-[#323644] rounded-xl px-3 py-2.5 text-xs text-white">Mobile Legends (MLBB)</div>
+                    </label>
+                    <div class="admin-only flex items-center">
+                        <p class="text-xs text-[#ff9d42] font-bold">
+                            <i class="fa-solid fa-hand-pointer mr-1"></i>
+                            Klik nama pada setiap slot bagan untuk memasukkan tim secara manual.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PILIHAN JENIS / FORMAT BRACKET (24 PESERTA) -->
+            <div class="bg-[#121317] border border-[#23262f] rounded-2xl p-3.5 mb-4 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-[#24160e] border border-[#472a14] flex items-center justify-center text-[#ff7300]">
+                        <i class="fa-solid fa-layer-group text-xs"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-white uppercase tracking-wide">Mode Bagan Turnamen (24 Peserta)</div>
+                        <div id="bracket-mode-desc" class="text-[11px] text-cyber-muted">24 tim dibagi ke blok kiri dan kanan, lalu bertanding menuju Grand Final.</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1">
+                    <button id="mode-btn-leftright24" onclick="switchBracketMode('leftright24')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-[#ff6a00] text-white border-[#ff8c00] shadow-md">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                        <span>1. Kiri vs Kanan (BYE ke Babak 2)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rounds Sticky Header Row (DINAMIS SESUAI MODE BRACKET) -->
+            <div id="rounds-header-scroll" class="bg-[#131418] border-y border-[#22242b] py-2.5 px-4 mb-2 overflow-x-auto">
+                <div id="rounds-header-grid" class="relative -left-[14px] min-w-[2030px] grid text-center" style="grid-template-columns: repeat(9, 224px);">
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">BABAK 1 KIRI</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> 8 Peserta (4 Match)
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">BABAK 2 KIRI</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> 4 BYE + 4 Pemenang
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">SEMIFINAL KIRI</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> 2 Match
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">FINAL BLOK KIRI</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> Juara Blok Kiri
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-black tracking-wider text-[#ffae00]">⚡ GRAND FINAL ⚡</span>
+                        <span class="mt-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#2e1c0d] text-[#ff8c00] border border-[#613917] flex items-center gap-1">
+                            <i class="fa-solid fa-trophy"></i> Juara Kiri vs Kanan
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">FINAL BLOK KANAN</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> Juara Blok Kanan
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">SEMIFINAL KANAN</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> 2 Match
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">BABAK 2 KANAN</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> 4 BYE + 4 Pemenang
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="text-xs font-extrabold tracking-wider text-[#b5bac4]">BABAK 1 KANAN</span>
+                        <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#173328] text-[#2ebd7f] border border-[#23533f] flex items-center gap-1">
+                            <i class="fa-solid fa-square-check"></i> 8 Peserta (4 Match)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCROLLABLE BRACKET CANVAS STAGE WITH EXACT SVG CONNECTOR LINES -->
+        <div id="bracket-scroll-container" class="flex-grow overflow-x-auto overflow-y-auto px-4 pb-10">
+            <div class="max-w-[1640px] mx-auto">
+                <div id="bracket-canvas-stage" class="relative bg-[#0b0c0e] rounded-2xl border border-[#1a1c23]" style="width: 2030px; height: 670px;">
+                    <!-- SVG Dynamic Connector Lines Layer -->
+                    <svg id="bracket-svg-lines" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+                    <!-- Match Cards Layer -->
+                    <div id="bracket-nodes-layer" class="absolute inset-0 w-full h-full z-10"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[1640px] w-full mx-auto px-4 pb-8">
+            <div class="bg-[#121317] border border-[#23262f] rounded-2xl p-5">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-trophy text-[#ffae00]"></i>
+                    <h2 class="text-sm font-extrabold text-white uppercase tracking-wide">Rekapitulasi Juara</h2>
+                    <button onclick="resetCurrentSportTournament()" class="admin-only ml-auto px-3 py-1.5 rounded-lg bg-[#2a171b] border border-[#5b2833] text-[10px] font-bold text-rose-300 hover:bg-[#3a1c24] transition">Reset Skor & Juara Cabang Ini</button>
+                </div>
+                <div id="champions-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: LAPOR HASIL LAGA (LAPOR WIN)                       -->
+    <!-- ========================================================= -->
+    <div id="modal-report" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#13151b] border border-[#2c303c] rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#29190d] border border-[#523015] flex items-center justify-center text-[#ff7300]">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Laporkan Hasil Pertandingan</h3>
+                </div>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <p id="report-description" class="text-xs text-cyber-muted mb-4">Pilih pertandingan dan masukkan hasilnya.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1.5">Pilih Bracket Pertandingan</label>
+                    <select id="reportMatchSelect" onchange="populateReportTeams()" class="w-full bg-[#1b1e26] border border-[#323644] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#ff6a00]"></select>
+                </div>
+
+                <div>
+                    <label id="report-teams-label" class="block text-xs font-bold text-gray-300 mb-1.5">Pilih pemenang</label>
+                    <div id="reportTeamsChoice" class="grid grid-cols-2 gap-3"></div>
+                    <div id="report-score-entry" class="hidden mt-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="text-xs text-gray-300"><span id="report-team1-label"></span>
+                                <input id="report-score1" type="number" min="0" step="1" class="mt-1 w-full bg-[#1b1e26] border border-[#323644] rounded-xl px-3 py-2 text-sm text-white">
+                            </label>
+                            <label class="text-xs text-gray-300"><span id="report-team2-label"></span>
+                                <input id="report-score2" type="number" min="0" step="1" class="mt-1 w-full bg-[#1b1e26] border border-[#323644] rounded-xl px-3 py-2 text-sm text-white">
+                            </label>
+                        </div>
+                        <button onclick="submitReportScore()" class="w-full mt-3 px-4 py-2.5 rounded-xl bg-[#ff6a00] hover:bg-[#ff8000] text-xs font-extrabold text-white">Simpan Skor & Tentukan Pemenang</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-[#1f222b] text-xs font-bold text-gray-300 hover:text-white">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ISI 24 TIM SECARA MANUAL -->
+    <div id="modal-team-list" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <form onsubmit="submitTeamListModal(event)" class="bg-[#13151b] border border-[#2c303c] rounded-3xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-base font-extrabold text-white">Isi Nama 24 Tim</h3>
+                    <p class="text-[11px] text-cyber-muted mt-1">Kolom 1-24 diurutkan ke seluruh slot Babak 1.</p>
+                </div>
+                <button type="button" onclick="closeModals()" class="text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="team-list-fields" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-y-auto pr-1"></div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="closeModals()" class="px-4 py-2.5 rounded-xl bg-[#1f222b] text-xs font-bold text-gray-300">Batal</button>
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#ff6a00] hover:bg-[#ff8000] text-xs font-extrabold text-white">Simpan 24 Tim</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- MODAL: ISI NAMA TIM SL0T BRACKET -->
+    <div id="modal-team-edit" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <form id="team-edit-form" onsubmit="submitBracketTeam(event)" class="bg-[#13151b] border border-[#2c303c] rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-extrabold text-white">Isi Nama Tim</h3>
+                <button type="button" onclick="closeModals()" class="text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <label for="team-edit-input" class="block text-xs font-bold text-gray-300 mb-1.5">Nama tim</label>
+            <input id="team-edit-input" type="text" maxlength="80" required autocomplete="off" class="w-full bg-[#1b1e26] border border-[#323644] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6a00]">
+            <div class="mt-4 flex gap-2">
+                <button type="button" onclick="closeModals()" class="flex-1 px-4 py-2.5 rounded-xl bg-[#1f222b] text-xs font-bold text-gray-300">Batal</button>
+                <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl bg-[#ff6a00] hover:bg-[#ff8000] text-xs font-extrabold text-white">Simpan Tim</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="modal-admin-login" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <form onsubmit="loginAdmin(event)" class="bg-[#13151b] border border-[#2c303c] rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-extrabold text-white">Login Admin</h3>
+                <button type="button" onclick="closeModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <label for="admin-password" class="block text-xs font-bold text-gray-300 mb-1.5">Password admin</label>
+            <input id="admin-password" type="password" autocomplete="current-password" required class="w-full bg-[#1b1e26] border border-[#323644] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6a00]">
+            <p class="mt-2 text-[10px] text-cyber-muted">Password awal: <strong class="text-[#ff9d42]">admin68</strong></p>
+            <button type="submit" class="w-full mt-4 px-4 py-2.5 rounded-xl bg-[#ff6a00] hover:bg-[#ff8000] text-sm font-extrabold text-white">Masuk</button>
+        </form>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: JADWAL & RULES TURNAMEN                            -->
+    <!-- ========================================================= -->
+    <div id="modal-info" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#13151b] border border-[#2c303c] rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-info-title" class="text-base font-extrabold text-white flex items-center gap-2"></h3>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-info-body" class="text-xs text-gray-300 space-y-3 leading-relaxed"></div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeModals()" class="px-5 py-2 rounded-xl bg-[#ff6a00] text-xs font-extrabold text-white">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: SALIN KODE SUMBER (HTML / CSS / JS TERPISAH)       -->
+    <!-- ========================================================= -->
+    <div id="modal-source-code" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#12141a] border border-[#2e323e] rounded-3xl max-w-4xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#29190d] border border-[#523015] flex items-center justify-center text-[#ff7300]">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Salin Kode Sumber (HTML, CSS, & JS)</h3>
+                        <p class="text-[11px] text-cyber-muted">Pilih tab di bawah untuk menyalin kode secara utuh atau terpisah per file</p>
+                    </div>
+                </div>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Pilihan Tab File -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="tab-code-all" onclick="switchCodeTab('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#ff6a00] text-white transition">
+                        1 File Utuh (index.html)
+                    </button>
+                    <button id="tab-code-html" onclick="switchCodeTab('html')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1b1e26] text-gray-300 border border-[#2e323e] hover:text-white transition">
+                        index.html (HTML Saja)
+                    </button>
+                    <button id="tab-code-css" onclick="switchCodeTab('css')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1b1e26] text-gray-300 border border-[#2e323e] hover:text-white transition">
+                        style.css (CSS Saja)
+                    </button>
+                    <button id="tab-code-js" onclick="switchCodeTab('js')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1b1e26] text-gray-300 border border-[#2e323e] hover:text-white transition">
+                        script.js (JS Saja)
+                    </button>
+                </div>
+
+                <button onclick="copyActiveCodeBox()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg transition">
+                    <i class="fa-solid fa-copy"></i> Salin Kode Ini
+                </button>
+            </div>
+
+            <!-- Area Teks Kode -->
+            <textarea id="sourceCodeTextarea" readonly class="w-full flex-grow min-h-[360px] bg-[#0a0b0e] border border-[#262934] rounded-2xl p-4 font-mono text-xs text-amber-300 focus:outline-none focus:border-[#ff6a00] resize-none select-all"></textarea>
+
+            <div class="mt-4 flex items-center justify-between text-[11px] text-cyber-muted">
+                <span>Tips: Klik tombol <strong>"Salin Kode Ini"</strong> atau tekan <strong>Ctrl+A lalu Ctrl+C</strong> di dalam kotak kode.</span>
+                <button onclick="closeModals()" class="px-4 py-1.5 rounded-xl bg-[#1f222b] text-xs font-bold text-gray-300 hover:text-white">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-[#1b1e26] border border-[#ff6a00] text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-2xl flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-[#ff7300]"></i>
+        <span id="toast-message">Berhasil!</span>
+    </div>
+
+    <!-- FLOATING ORANGE CHAT BUTTON -->
+    <button onclick="showToast('Live Support Panitia MLBB CLASSMEAT VOL.1 Siap Membantu!')" class="fixed bottom-5 right-5 z-40 w-13 h-13 w-[52px] h-[52px] rounded-full bg-[#ff6a00] hover:bg-[#ff8000] text-black flex items-center justify-center shadow-[0_6px_24px_rgba(255,106,0,0.6)] hover:scale-105 transition">
+        <i class="fa-solid fa-message text-lg"></i>
+    </button>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION JAVASCRIPT                                    -->
+    <!-- ========================================================= -->
+    <script>
+        const SPORT_LABELS = {
+            mlbb: 'Mobile Legends (MLBB)'
+        };
+        const STORAGE_KEY = 'championship-tournament-data-v1';
+        const SERVER_MODE = window.location.protocol !== 'file:';
+        const ADMIN_PAGE = SERVER_MODE && window.location.pathname === '/admin';
+        let isAdmin = !SERVER_MODE;
+        let participantsBySport = {
+            mlbb: Array.from({ length: 24 }, (_, i) => `Tim ${String(i + 1).padStart(2, '0')}`)
+        };
+        let bracketStatesBySport = {};
+        let championsBySport = {};
+        let currentSport = 'mlbb';
+        let serverSaveQueue = Promise.resolve();
+        let serverSaveError = null;
+        let lastSharedUpdatedAt = null;
+        let sharedSyncTimer = null;
+        let sharedSyncErrorShown = false;
+        const getCurrentParticipants = () => participantsBySport[currentSport];
+        const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
+
+        // State undian dihapus; nama tim diisi manual.
+        let wheelPool = [];
+        let drawnHistory = [];
+        let currentRotationAngle = 0;
+
+        // State Mode Bracket Aktif:
+        // 'leftright24' : tiap sisi berisi 8 peserta Babak 1, 4 peserta mendapat BYE ke Babak 2
+        // 'direct24'    : 12 Match R1 -> 6 Match R2 -> 3 Match R3 -> 1 Match Semifinal -> 1 Grand Final
+        // 'playin16'    : 8 Match Play-In (16 kelas) -> 8 Match 16 Besar (vs 8 Kelas Unggulan) -> 4 QF -> 2 SF -> 1 Final
+        // 'gradeleague' : Format tambahan untuk konfigurasi lama; tidak ditampilkan di mode MLBB
+        let currentBracketMode = 'leftright24';
+        let bracketRounds = [];
+        let currentSearchQuery = "";
+
+        // Konfigurasi Header Babak untuk masing-masing Mode Bracket
+        const MODE_METADATA = {
+            leftright24: {
+                desc: 'Tiap sisi: 8 peserta bertanding di Babak 1, 4 peserta mendapat BYE ke Babak 2, lalu semifinal dan final blok.',
+                headers: [
+                    { title: 'BABAK 1 KIRI', badge: '8 Peserta (4 Match)' },
+                    { title: 'BABAK 2 KIRI', badge: '4 BYE + 4 Pemenang' },
+                    { title: 'SEMIFINAL KIRI', badge: '2 Match' },
+                    { title: 'FINAL BLOK KIRI', badge: 'Juara Blok Kiri' },
+                    { title: '⚡ FINAL & JUARA 3 ⚡', badge: 'Juara 1 dan perebutan Juara 3', isCenterFinal: true },
+                    { title: 'FINAL BLOK KANAN', badge: 'Juara Blok Kanan' },
+                    { title: 'SEMIFINAL KANAN', badge: '2 Match' },
+                    { title: 'BABAK 2 KANAN', badge: '4 BYE + 4 Pemenang' },
+                    { title: 'BABAK 1 KANAN', badge: '8 Peserta (4 Match)' }
+                ]
+            },
+            direct24: {
+                desc: 'Semua 24 tim langsung bertanding di Babak 1 (12 Laga) searah dari kiri ke kanan tanpa BYE.',
+                headers: [
+                    { title: 'BABAK 1', badge: '12 Bracket (24 Tim)' },
+                    { title: 'BABAK 2', badge: '6 Bracket (12 Tim)' },
+                    { title: 'BABAK 3', badge: '3 Bracket (6 Tim)' },
+                    { title: 'BABAK 4', badge: 'Semifinal (3 Tim)' },
+                    { title: 'BABAK 5', badge: 'Grand Final' }
+                ]
+            },
+            playin16: {
+                desc: '16 kelas bertanding di Play-In (8 Laga), pemenangnya menantang 8 kelas unggulan yang menunggu di 16 Besar.',
+                headers: [
+                    { title: 'BABAK 24 BESAR (PLAY-OFF)', badge: '8 Laga (16 Kelas)' },
+                    { title: 'BABAK 16 BESAR', badge: '8 Bye + 8 Lolos' },
+                    { title: 'PEREMPAT FINAL', badge: '4 Bracket (8 Besar)' },
+                    { title: 'SEMIFINAL', badge: '2 Bracket (4 Besar)' },
+                    { title: 'GRAND FINAL', badge: 'Penentuan Juara' }
+                ]
+            },
+            gradeleague: {
+                desc: 'Kelas X, XI, dan XII diadu per angkatan lebih dulu (Regional Angkatan) untuk mencari Wakil Terbaik X, XI, XII ke Final!',
+                headers: [
+                    { title: 'PENYISIHAN ANGKATAN', badge: '4 X • 4 XI • 4 XII' },
+                    { title: 'SEMIFINAL ANGKATAN', badge: '2 X • 2 XI • 2 XII' },
+                    { title: 'FINAL TIAP ANGKATAN', badge: 'Juara X, XI, & XII' },
+                    { title: 'PLAYOFF ANTAR ANGKATAN', badge: 'Juara X vs Juara XI' },
+                    { title: 'GRAND FINAL SEKOLAH', badge: 'Perebutan Piala Utama' }
+                ]
+            }
+        };
+
+        function hasIncompatibleLeftRightLayout(rounds) {
+            return [4, 4, 2, 1, 2, 1, 2, 4, 4].some((count, index) =>
+                index === 4
+                    ? ![1, 2].includes(rounds[index]?.length)
+                    : rounds[index]?.length !== count
+            );
+        }
+
+        function shouldReplaceDefaultMlbbBracket(saved) {
+            if (currentSport !== 'mlbb' || !Array.isArray(saved?.rounds) || !saved.rounds.length) return false;
+            let hasDefaultTeam = false;
+            const isPlaceholder = team => typeof team !== 'string' || !team.trim() || team === 'TBD' ||
+                ['Menunggu', 'Pemenang', 'Unggulan'].some(value => team.includes(value));
+
+            return saved.rounds.every(round => Array.isArray(round) && round.every(match =>
+                match.winner === null &&
+                Number(match.score1) === 0 &&
+                Number(match.score2) === 0 &&
+                [match.team1, match.team2].every(team => {
+                    if (isPlaceholder(team)) return true;
+                    if (typeof team !== 'string' || !/^Tim MLBB \d+$/.test(team)) return false;
+                    hasDefaultTeam = true;
+                    return true;
+                })
+            )) && hasDefaultTeam;
+        }
+
+        function shouldMigrateClassLeftRightBracket(saved) {
+            return false;
+        }
+
+        function shouldMigrateClassPlayInBracket(saved) {
+            return false;
+        }
+
+        function ensureLeftRightThirdPlaceMatch() {
+            if (currentBracketMode !== 'leftright24' || !Array.isArray(bracketRounds[4])) return false;
+            let changed = false;
+            let thirdPlaceMatch = bracketRounds[4][1];
+            if (!thirdPlaceMatch) {
+                thirdPlaceMatch = {
+                    id: 'lr_c4_m1',
+                    roundIndex: 4,
+                    matchIndex: 1,
+                    label: 'PEREBUTAN JUARA 3',
+                    time: '',
+                    team1: 'TBD',
+                    team2: 'TBD',
+                    score1: 0,
+                    score2: 0,
+                    winner: null,
+                    highlightStyle: 'orange'
+                };
+                bracketRounds[4][1] = thirdPlaceMatch;
+                changed = true;
+            }
+            if (thirdPlaceMatch.id !== 'lr_c4_m1' ||
+                thirdPlaceMatch.roundIndex !== 4 ||
+                thirdPlaceMatch.matchIndex !== 1 ||
+                thirdPlaceMatch.label !== 'PEREBUTAN JUARA 3') {
+                Object.assign(thirdPlaceMatch, {
+                    id: 'lr_c4_m1',
+                    roundIndex: 4,
+                    matchIndex: 1,
+                    label: 'PEREBUTAN JUARA 3',
+                    time: ''
+                });
+                changed = true;
+            }
+            [3, 5].forEach((roundIdx, slotIndex) => {
+                const sourceMatch = bracketRounds[roundIdx]?.[0];
+                if (!sourceMatch?.winner) return;
+                const losingTeam = sourceMatch.winner === 1 ? sourceMatch.team2 : sourceMatch.team1;
+                const slot = slotIndex === 0 ? 'team1' : 'team2';
+                if (thirdPlaceMatch[slot] !== losingTeam) {
+                    thirdPlaceMatch[slot] = losingTeam;
+                    thirdPlaceMatch.winner = null;
+                    thirdPlaceMatch.score1 = 0;
+                    thirdPlaceMatch.score2 = 0;
+                    changed = true;
+                }
+            });
+            return changed;
+        }
+
+        function ensurePlayInThirdPlaceMatch() {
+            if (currentBracketMode !== 'playin16' || !Array.isArray(bracketRounds[4])) return false;
+            let changed = false;
+            let thirdPlaceMatch = bracketRounds[4][1];
+            if (!thirdPlaceMatch) {
+                thirdPlaceMatch = {
+                    id: 'r5_m1',
+                    roundIndex: 4,
+                    matchIndex: 1,
+                    label: 'PEREBUTAN JUARA 3',
+                    time: '',
+                    team1: 'TBD',
+                    team2: 'TBD',
+                    score1: 0,
+                    score2: 0,
+                    winner: null,
+                    highlightStyle: 'orange'
+                };
+                bracketRounds[4][1] = thirdPlaceMatch;
+                changed = true;
+            }
+            if (thirdPlaceMatch.id !== 'r5_m1' ||
+                thirdPlaceMatch.roundIndex !== 4 ||
+                thirdPlaceMatch.matchIndex !== 1 ||
+                thirdPlaceMatch.label !== 'PEREBUTAN JUARA 3') {
+                Object.assign(thirdPlaceMatch, {
+                    id: 'r5_m1',
+                    roundIndex: 4,
+                    matchIndex: 1,
+                    label: 'PEREBUTAN JUARA 3',
+                    time: ''
+                });
+                changed = true;
+            }
+            [0, 1].forEach(matchIndex => {
+                const semifinal = bracketRounds[3]?.[matchIndex];
+                if (!semifinal?.winner) return;
+                const losingTeam = semifinal.winner === 1 ? semifinal.team2 : semifinal.team1;
+                const slot = matchIndex === 0 ? 'team1' : 'team2';
+                if (thirdPlaceMatch[slot] !== losingTeam) {
+                    thirdPlaceMatch[slot] = losingTeam;
+                    thirdPlaceMatch.winner = null;
+                    thirdPlaceMatch.score1 = 0;
+                    thirdPlaceMatch.score2 = 0;
+                    changed = true;
+                }
+            });
+            return changed;
+        }
+
+        // Menghasilkan urutan 24 slot sesuai mode bracket aktif
+        function getSlotMappingForMode(mode) {
+            if (mode === 'leftright24') {
+                const list = [];
+                for (let i = 0; i < 8; i++) {
+                    list.push({
+                        r: 0,
+                        m: Math.floor(i / 2),
+                        s: i % 2,
+                        label: `Kiri B-${Math.floor(i / 2) + 1}`
+                    });
+                }
+                for (let i = 0; i < 4; i++) {
+                    list.push({ r: 1, m: i, s: 0, label: `Kiri BYE ${i + 1}` });
+                }
+                for (let i = 0; i < 8; i++) {
+                    list.push({
+                        r: 8,
+                        m: Math.floor(i / 2),
+                        s: i % 2,
+                        label: `Kanan B-${Math.floor(i / 2) + 1}`
+                    });
+                }
+                for (let i = 0; i < 4; i++) {
+                    list.push({ r: 7, m: i, s: 0, label: `Kanan BYE ${i + 1}` });
+                }
+                return list;
+            } else if (mode === 'playin16') {
+                const list = [];
+                for (let i = 0; i < 16; i++) {
+                    list.push({ r: 0, m: Math.floor(i / 2), s: i % 2, label: `Play-In B-${Math.floor(i / 2) + 1}` });
+                }
+                for (let i = 0; i < 8; i++) {
+                    list.push({ r: 1, m: i, s: 0, label: `Unggulan 16 Besar B-${9 + i}` });
+                }
+                return list;
+            } else {
+                return Array.from({ length: 24 }, (_, idx) => ({
+                    r: 0,
+                    m: Math.floor(idx / 2),
+                    s: idx % 2,
+                    label: `Bracket ${Math.floor(idx / 2) + 1}`
+                }));
+            }
+        }
+
+        function persistTournamentData() {
+            bracketStatesBySport[currentSport] = {
+                mode: currentBracketMode,
+                rounds: bracketRounds,
+                wheelPool,
+                drawnHistory,
+                rotation: currentRotationAngle
+            };
+            const state = { currentSport, participantsBySport, bracketStatesBySport, championsBySport };
+            if (!SERVER_MODE) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                return;
+            }
+            if (!isAdmin) return;
+
+            const snapshot = JSON.stringify(state);
+            const operation = serverSaveQueue.then(async () => {
+                const result = await apiRequest('/api/state', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: snapshot
+                });
+                lastSharedUpdatedAt = result.updatedAt;
+                serverSaveError = null;
+            });
+            serverSaveQueue = operation.catch(error => {
+                serverSaveError = error;
+                console.error('Gagal mengirim perubahan ke server:', error);
+                showToast(error.message || 'Gagal menyimpan data ke server.');
+            });
+        }
+
+        async function apiRequest(url, options = {}) {
+            const response = await fetch(url, { credentials: 'same-origin', ...options });
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error('Respons server tidak dapat dibaca.');
+            }
+            if (!response.ok) throw new Error(result.error || `Server error (${response.status})`);
+            return result;
+        }
+
+        function updateBracketModeControls() {
+            ['leftright24', 'direct24', 'playin16', 'gradeleague'].forEach(mode => {
+                const button = document.getElementById(`mode-btn-${mode}`);
+                if (!button) return;
+                if (mode !== 'leftright24') {
+                    button.classList.add('hidden');
+                    return;
+                }
+                button.className = mode === currentBracketMode
+                    ? 'px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-[#ff6a00] text-white border-[#ff8c00] shadow-md'
+                    : 'px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-[#181a20] text-gray-300 border-[#2b2e38] hover:border-[#ff6a00]/60';
+                button.classList.toggle('hidden', mode === 'playin16' || mode === 'gradeleague');
+            });
+
+            const meta = MODE_METADATA[currentBracketMode];
+            document.getElementById('bracket-mode-desc').textContent = meta.desc
+                .replaceAll('kelas', 'tim')
+                .replaceAll('Kelas', 'Tim');
+            const headerGrid = document.getElementById('rounds-header-grid');
+            headerGrid.className = meta.headers.length === 9
+                ? 'relative -left-[14px] min-w-[2030px] grid text-center'
+                : (meta.headers.length === 7
+                    ? 'min-w-[1520px] grid grid-cols-7 text-center'
+                    : 'min-w-[1320px] grid grid-cols-5 text-center');
+            headerGrid.style.gridTemplateColumns = meta.headers.length === 9
+                ? 'repeat(9, 224px)'
+                : '';
+            headerGrid.innerHTML = meta.headers.map(header => `
+                <div class="flex flex-col items-center justify-center">
+                    <span class="text-xs font-extrabold tracking-wider ${header.isCenterFinal ? 'text-[#ffae00]' : 'text-[#b5bac4]'}">${header.title}</span>
+                    <span class="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full ${
+                        header.isCenterFinal ? 'bg-[#2e1c0d] text-[#ff8c00] border border-[#613917]' : 'bg-[#173328] text-[#2ebd7f] border border-[#23533f]'
+                    } flex items-center gap-1">
+                        <i class="fa-solid ${header.isCenterFinal ? 'fa-trophy' : 'fa-square-check'}"></i>
+                        ${header.badge.replaceAll('Kelas', 'Peserta').replaceAll('kelas', 'peserta')}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function applySharedTournamentState(state, preserveSelectedSport = false) {
+            const requestedSport = preserveSelectedSport ? currentSport : state.currentSport;
+            const selectedSport = 'mlbb';
+            const changedSport = state.currentSport !== selectedSport;
+            Object.keys(SPORT_LABELS).forEach(sport => {
+                const participants = state.participantsBySport?.[sport];
+                if (Array.isArray(participants) && participants.length === 24) participantsBySport[sport] = participants;
+            });
+            bracketStatesBySport = state.bracketStatesBySport || {};
+            championsBySport = state.championsBySport || {};
+            currentSport = 'mlbb';
+
+            const saved = bracketStatesBySport[currentSport];
+            let migratedDefaultMlbb = false;
+            let migratedClassLeftRightBracket = false;
+            let migratedClassPlayInBracket = false;
+            let initializedBracket = false;
+            if (saved && MODE_METADATA[saved.mode] && Array.isArray(saved.rounds)) {
+                migratedDefaultMlbb = shouldReplaceDefaultMlbbBracket(saved);
+                migratedClassLeftRightBracket = shouldMigrateClassLeftRightBracket(saved);
+                migratedClassPlayInBracket = shouldMigrateClassPlayInBracket(saved);
+                if (migratedDefaultMlbb || migratedClassLeftRightBracket || migratedClassPlayInBracket) {
+                    currentBracketMode = 'leftright24';
+                    wheelPool = [];
+                    drawnHistory = [];
+                    currentRotationAngle = 0;
+                    initBracketStructure(true);
+                    initializedBracket = true;
+                } else {
+                    currentBracketMode = saved.mode === 'gradeleague' ? 'direct24' : saved.mode;
+                }
+                if (!migratedDefaultMlbb && !migratedClassLeftRightBracket && !migratedClassPlayInBracket &&
+                    currentBracketMode === 'leftright24' && hasIncompatibleLeftRightLayout(saved.rounds)) {
+                    wheelPool = [];
+                    drawnHistory = [];
+                    currentRotationAngle = 0;
+                    initBracketStructure(true);
+                    initializedBracket = true;
+                } else if (!migratedDefaultMlbb && !migratedClassLeftRightBracket && !migratedClassPlayInBracket) {
+                    bracketRounds = saved.rounds;
+                    wheelPool = Array.isArray(saved.wheelPool) ? saved.wheelPool : [];
+                    drawnHistory = Array.isArray(saved.drawnHistory) ? saved.drawnHistory : [];
+                    currentRotationAngle = Number(saved.rotation) || 0;
+                }
+            } else {
+                currentBracketMode = 'leftright24';
+                wheelPool = [];
+                drawnHistory = [];
+                currentRotationAngle = 0;
+                initBracketStructure(true);
+                initializedBracket = true;
+            }
+            const addedThirdPlaceMatch = ensureLeftRightThirdPlaceMatch();
+            const addedPlayInThirdPlaceMatch = ensurePlayInThirdPlaceMatch();
+
+            document.getElementById('sport-select').value = currentSport;
+            updateBracketModeControls();
+            updateBadgeCount();
+            renderBracketDOM();
+            renderChampionRecap();
+            if ((changedSport || migratedDefaultMlbb || migratedClassLeftRightBracket ||
+                migratedClassPlayInBracket || addedThirdPlaceMatch || addedPlayInThirdPlaceMatch ||
+                initializedBracket) && isAdmin) persistTournamentData();
+        }
+
+        function updateBadgeCount() {
+            const badge = document.getElementById('assigned-count-badge');
+            if (badge) badge.textContent = String(drawnHistory.length);
+        }
+
+        async function syncSharedState(preserveSelectedSport = true) {
+            if (isAdmin) {
+                await serverSaveQueue;
+                if (serverSaveError) return;
+            }
+            const result = await apiRequest('/api/state');
+            sharedSyncErrorShown = false;
+            if (!result.state || result.updatedAt === lastSharedUpdatedAt) return;
+            applySharedTournamentState(result.state, preserveSelectedSport);
+            lastSharedUpdatedAt = result.updatedAt;
+        }
+
+        function applyAccessMode() {
+            document.querySelectorAll('.admin-only').forEach(element => {
+                element.classList.toggle('hidden', !isAdmin);
+            });
+            document.getElementById('admin-login-button').classList.toggle('hidden', !SERVER_MODE || isAdmin);
+            document.getElementById('admin-logout-button').classList.toggle('hidden', !ADMIN_PAGE || !isAdmin);
+            document.getElementById('viewer-login-button')?.classList.toggle('hidden', !SERVER_MODE || isAdmin);
+            document.getElementById('access-mode-label').textContent = isAdmin ? 'ADMIN' : 'PENONTON';
+        }
+
+        function openAdminLogin() {
+            document.getElementById('modal-admin-login').classList.remove('hidden');
+            document.getElementById('admin-password').focus();
+        }
+
+        async function loginAdmin(event) {
+            event.preventDefault();
+            const input = document.getElementById('admin-password');
+            try {
+                await apiRequest('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: input.value })
+                });
+                input.value = '';
+                isAdmin = true;
+                document.getElementById('modal-admin-login').classList.add('hidden');
+                applyAccessMode();
+                await syncSharedState(false);
+                if (!lastSharedUpdatedAt) persistTournamentData();
+                showToast('Login admin berhasil.');
+                if (window.location.pathname !== '/admin') {
+                    window.location.href = '/admin';
+                }
+            } catch (error) {
+                console.error('Login admin gagal:', error);
+                showToast(error.message || 'Login admin gagal.');
+            }
+        }
+
+        async function logoutAdmin() {
+            try {
+                await apiRequest('/api/logout', { method: 'POST' });
+                await serverSaveQueue;
+                isAdmin = false;
+                applyAccessMode();
+                showToast('Berhasil keluar dari mode admin.');
+                if (window.location.pathname === '/admin') {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Logout admin gagal:', error);
+                showToast(error.message || 'Logout gagal.');
+            }
+        }
+
+        async function initializeServerMode() {
+            try {
+                const session = await apiRequest('/api/session');
+                isAdmin = ADMIN_PAGE && session.authenticated;
+                const result = await apiRequest('/api/state');
+                if (result.state) {
+                    applySharedTournamentState(result.state);
+                    lastSharedUpdatedAt = result.updatedAt;
+                } else {
+                    wheelPool = [...getCurrentParticipants()];
+                    initBracketStructure(true);
+                    renderBracketDOM();
+                    renderChampionRecap();
+                    if (isAdmin) persistTournamentData();
+                }
+                applyAccessMode();
+                if (ADMIN_PAGE && !isAdmin) openAdminLogin();
+                sharedSyncTimer = setInterval(() => {
+                    syncSharedState(true).catch(error => {
+                        console.error('Gagal menyinkronkan data turnamen:', error);
+                        if (!sharedSyncErrorShown) showToast('Koneksi terputus; data terbaru belum tersinkron.');
+                        sharedSyncErrorShown = true;
+                    });
+                }, 2500);
+            } catch (error) {
+                console.error('Gagal menghubungkan ke server turnamen:', error);
+                showToast(error.message || 'Tidak dapat terhubung ke server.');
+            }
+        }
+
+        async function switchSport(sport) {
+            if (sport !== 'mlbb') return;
+
+            if (SERVER_MODE) {
+                try {
+                    await serverSaveQueue;
+                    if (serverSaveError) {
+                        showToast('Perubahan sebelumnya belum tersimpan. Periksa koneksi lalu coba lagi.');
+                        return;
+                    }
+                    const result = await apiRequest('/api/state');
+                    if (result.state) {
+                        Object.keys(SPORT_LABELS).forEach(savedSport => {
+                            const participants = result.state.participantsBySport?.[savedSport];
+                            if (Array.isArray(participants) && participants.length === 24) {
+                                participantsBySport[savedSport] = participants;
+                            }
+                        });
+                        bracketStatesBySport = result.state.bracketStatesBySport || {};
+                        championsBySport = result.state.championsBySport || {};
+                    }
+                } catch (error) {
+                    console.error('Gagal memuat data cabang:', error);
+                    showToast(error.message || 'Gagal memuat data cabang.');
+                    document.getElementById('sport-select').value = currentSport;
+                    return;
+                }
+            }
+
+            currentSport = sport;
+            const saved = bracketStatesBySport[currentSport];
+            const migrateClassLeftRight = shouldMigrateClassLeftRightBracket(saved);
+            const migrateIncorrectClassPlayIn = shouldMigrateClassPlayInBracket(saved);
+            if (saved && MODE_METADATA[saved.mode] && Array.isArray(saved.rounds) &&
+                !migrateClassLeftRight && !migrateIncorrectClassPlayIn) {
+                currentBracketMode = saved.mode === 'gradeleague' ? 'direct24' : saved.mode;
+                if (currentBracketMode === 'leftright24' && hasIncompatibleLeftRightLayout(saved.rounds)) {
+                    wheelPool = [];
+                    drawnHistory = [];
+                    currentRotationAngle = 0;
+                    initBracketStructure(true);
+                } else {
+                    bracketRounds = saved.rounds;
+                    wheelPool = Array.isArray(saved.wheelPool) ? saved.wheelPool : [];
+                    drawnHistory = Array.isArray(saved.drawnHistory) ? saved.drawnHistory : [];
+                    currentRotationAngle = Number(saved.rotation) || 0;
+                }
+            } else {
+                currentBracketMode = 'leftright24';
+                wheelPool = [];
+                drawnHistory = [];
+                currentRotationAngle = 0;
+                initBracketStructure(true);
+            }
+            ensureLeftRightThirdPlaceMatch();
+            ensurePlayInThirdPlaceMatch();
+            document.getElementById('sport-select').value = currentSport;
+            updateBracketModeControls();
+            updateBadgeCount();
+            renderBracketDOM();
+            renderChampionRecap();
+            if (isAdmin) persistTournamentData();
+        }
+
+        function renderChampionRecap() {
+            const container = document.getElementById('champions-list');
+            if (!container) return;
+            container.innerHTML = [['mlbb', SPORT_LABELS.mlbb]].map(([sport, label]) => {
+                const champion = championsBySport[sport];
+                const result = champion?.team
+                    ? `<span class="text-sm font-extrabold text-white">${escapeHtml(champion.team)}</span>
+                       <span class="block text-[10px] text-cyber-muted mt-1">${new Date(champion.date).toLocaleString('id-ID')}</span>`
+                    : '<span class="text-xs text-cyber-muted">Belum ada juara</span>';
+                return `<div class="bg-[#181a20] border border-[#2b2e39] rounded-xl p-3">
+                    <span class="block text-[10px] font-bold uppercase tracking-wide text-[#ff8c00] mb-1">${escapeHtml(label)}</span>${result}
+                </div>`;
+            }).join('');
+        }
+
+        function resetCurrentSportTournament() {
+            if (!isAdmin || !window.confirm(`Reset seluruh skor dan juara ${SPORT_LABELS[currentSport]}?`)) return;
+            delete championsBySport[currentSport];
+            resetBracketResultsOnly();
+            renderChampionRecap();
+            persistTournamentData();
+            showToast(`Skor dan juara ${SPORT_LABELS[currentSport]} di-reset.`);
+        }
+
+        // Ganti Mode Bracket secara interaktif
+        function switchBracketMode(newMode) {
+            if (!isAdmin || !MODE_METADATA[newMode] ||
+                newMode === 'playin16' ||
+                newMode === 'gradeleague' ||
+                currentBracketMode === newMode) return;
+            currentBracketMode = newMode;
+            const meta = MODE_METADATA[newMode];
+            updateBracketModeControls();
+            initBracketStructure(true);
+            renderBracketDOM();
+            persistTournamentData();
+            showToast(`Mode Bagan diubah ke: ${meta.headers[0].title}`);
+        }
+
+        // Inisialisasi Data Bracket Awal Sesuai Mode Pilihan
+        function initBracketStructure(populateWithClasses = false) {
+            if (currentBracketMode === 'leftright24') {
+                // Kolom 0: Babak 1 Kiri (4 Match = 8 peserta)
+                const leftR1 = Array.from({ length: 4 }, (_, i) => ({
+                    id: `lr_c0_m${i}`, roundIndex: 0, matchIndex: i,
+                    label: `KIRI • BRACKET ${i + 1}`, time: '20:00 WIB',
+                    team1: 'Tim belum diisi', team2: 'Tim belum diisi',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: (i % 2 === 1) ? 'orange' : 'white'
+                }));
+
+                // Kolom 1: Babak 2 Kiri (4 BYE + 4 pemenang Babak 1)
+                const leftR2 = Array.from({ length: 4 }, (_, i) => ({
+                    id: `lr_c1_m${i}`, roundIndex: 1, matchIndex: i,
+                    label: `KIRI • BABAK 2 ${i + 1}`, time: '20:40 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: (i % 2 === 1) ? 'orange' : 'white',
+                    byeTeam: null
+                }));
+
+                // Kolom 2: Semifinal blok kiri
+                const leftR3 = [
+                    {
+                        id: `lr_c2_m0`, roundIndex: 2, matchIndex: 0,
+                        label: `SEMIFINAL KIRI 1`, time: '21:15 WIB',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    },
+                    {
+                        id: `lr_c2_m1`, roundIndex: 2, matchIndex: 1,
+                        label: `SEMIFINAL KIRI 2`, time: '21:15 WIB',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    },
+                ];
+
+                // Kolom 3: Final blok kiri
+                const leftFinal = [{
+                    id: `lr_c3_m0`, roundIndex: 3, matchIndex: 0,
+                    label: `FINAL BLOK KIRI`, time: '21:50 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: 'orange'
+                }];
+
+                // Kolom 4 (TENGAH): GRAND FINAL
+                const centerFinal = [
+                    {
+                        id: `lr_c4_m0`, roundIndex: 4, matchIndex: 0,
+                        label: `🏆 GRAND FINAL`, time: '22:30 WIB',
+                        team1: 'Juara Blok Kiri', team2: 'Juara Blok Kanan',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange',
+                        isGrandFinal: true
+                    },
+                    {
+                        id: 'lr_c4_m1', roundIndex: 4, matchIndex: 1,
+                        label: 'PEREBUTAN JUARA 3', time: '',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    }
+                ];
+
+                // Kolom 5: Final blok kanan
+                const rightFinal = [{
+                    id: `lr_c5_m0`, roundIndex: 5, matchIndex: 0,
+                    label: `FINAL BLOK KANAN`, time: '21:50 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: 'orange'
+                }];
+
+                // Kolom 6: Semifinal blok kanan
+                const rightR3 = [
+                    {
+                        id: `lr_c6_m0`, roundIndex: 6, matchIndex: 0,
+                        label: `SEMIFINAL KANAN 1`, time: '21:15 WIB',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    },
+                    {
+                        id: `lr_c6_m1`, roundIndex: 6, matchIndex: 1,
+                        label: `SEMIFINAL KANAN 2`, time: '21:15 WIB',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    },
+                ];
+
+                // Kolom 7: Babak 2 Kanan (4 BYE + 4 pemenang Babak 1)
+                const rightR2 = Array.from({ length: 4 }, (_, i) => ({
+                    id: `lr_c7_m${i}`, roundIndex: 7, matchIndex: i,
+                    label: `KANAN • BABAK 2 ${i + 1}`, time: '20:40 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: (i % 2 === 1) ? 'orange' : 'white',
+                    byeTeam: null
+                }));
+
+                // Kolom 8: Babak 1 Kanan (4 Match = 8 peserta)
+                const rightR1 = Array.from({ length: 4 }, (_, i) => ({
+                    id: `lr_c8_m${i}`, roundIndex: 8, matchIndex: i,
+                    label: `KANAN • BRACKET ${5 + i}`, time: '20:00 WIB',
+                    team1: 'Tim belum diisi', team2: 'Tim belum diisi',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: (i % 2 === 0) ? 'orange' : 'white'
+                }));
+
+                bracketRounds = [leftR1, leftR2, leftR3, leftFinal, centerFinal, rightFinal, rightR3, rightR2, rightR1];
+            } else if (currentBracketMode === 'playin16') {
+                const r1 = Array.from({ length: 8 }, (_, i) => ({
+                    id: `r1_m${i}`, roundIndex: 0, matchIndex: i,
+                    label: `PLAY-OFF ${i + 1} (B01)`, time: '19:30 WIB',
+                    team1: 'Tim belum diisi', team2: 'Tim belum diisi',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: (i % 2 === 1) ? 'orange' : 'white'
+                }));
+
+                const r2 = Array.from({ length: 8 }, (_, i) => ({
+                    id: `r2_m${i}`, roundIndex: 1, matchIndex: i,
+                    label: `PLAY-OFF ${9 + i} (B01)`, time: '20:15 WIB',
+                    team1: 'Tim belum diisi', team2: 'Tim belum diisi',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: (i % 2 === 0) ? 'orange' : 'white'
+                }));
+
+                const r3 = Array.from({ length: 4 }, (_, i) => ({
+                    id: `r3_m${i}`, roundIndex: 2, matchIndex: i,
+                    label: `8 BESAR • B${17 + i}`, time: '21:00 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: 'orange'
+                }));
+
+                const r4 = Array.from({ length: 2 }, (_, i) => ({
+                    id: `r4_m${i}`, roundIndex: 3, matchIndex: i,
+                    label: `SEMIFINAL ${i + 1}`, time: '21:45 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: 'orange'
+                }));
+
+                const r5 = [
+                    {
+                        id: `r5_m0`, roundIndex: 4, matchIndex: 0,
+                        label: `GRAND FINAL`, time: '22:30 WIB',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    },
+                    {
+                        id: 'r5_m1', roundIndex: 4, matchIndex: 1,
+                        label: 'PEREBUTAN JUARA 3', time: '',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    }
+                ];
+
+                bracketRounds = [r1, r2, r3, r4, r5];
+            } else {
+                const isGradeMode = currentBracketMode === 'gradeleague';
+
+                const r1 = Array.from({ length: 12 }, (_, i) => {
+                    const gradeTag = i < 4 ? 'KELAS XII' : (i < 8 ? 'KELAS XI' : 'KELAS X');
+                    return {
+                        id: `r1_m${i}`, roundIndex: 0, matchIndex: i,
+                        label: isGradeMode ? `${gradeTag} • B${i + 1}` : `BRACKET ${i + 1}`,
+                        time: '20:00 WIB',
+                        team1: 'Tim belum diisi', team2: 'Tim belum diisi',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: (i === 3 || i === 4 || i === 8 || i === 10) ? 'orange' : 'white'
+                    };
+                });
+
+                const r2 = Array.from({ length: 6 }, (_, i) => {
+                    const gradeTag = i < 2 ? 'SEMI XII' : (i < 4 ? 'SEMI XI' : 'SEMI X');
+                    return {
+                        id: `r2_m${i}`, roundIndex: 1, matchIndex: i,
+                        label: isGradeMode ? `${gradeTag} • B${13 + i}` : `BRACKET ${13 + i}`,
+                        time: '20:40 WIB',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: (i === 1 || i === 3 || i === 5) ? 'orange' : 'white'
+                    };
+                });
+
+                const r3 = Array.from({ length: 3 }, (_, i) => {
+                    const gradeTag = i === 0 ? 'FINAL XII' : (i === 1 ? 'FINAL XI' : 'FINAL X');
+                    return {
+                        id: `r3_m${i}`, roundIndex: 2, matchIndex: i,
+                        label: isGradeMode ? `${gradeTag} • B${19 + i}` : `BRACKET ${19 + i}`,
+                        time: '21:15 WIB',
+                        team1: 'TBD', team2: 'TBD',
+                        score1: 0, score2: 0, winner: null,
+                        highlightStyle: 'orange'
+                    };
+                });
+
+                const r4 = [{
+                    id: `r4_m0`, roundIndex: 3, matchIndex: 0,
+                    label: isGradeMode ? `PLAYOFF ANTAR ANGKATAN` : `BRACKET 22 (SEMIFINAL)`,
+                    time: '21:50 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: 'orange'
+                }];
+
+                const r5 = [{
+                    id: `r5_m0`, roundIndex: 4, matchIndex: 0,
+                    label: isGradeMode ? `FINAL JUARA SEKOLAH` : `BRACKET 23 (FINAL)`,
+                    time: '22:30 WIB',
+                    team1: 'TBD', team2: 'TBD',
+                    score1: 0, score2: 0, winner: null,
+                    highlightStyle: 'orange'
+                }];
+
+                bracketRounds = [r1, r2, r3, r4, r5];
+            }
+
+            if (populateWithClasses) {
+                drawnHistory = [];
+                wheelPool = [];
+            }
+
+            updateBadgeCount();
+        }
+
+        // Helper mencari target match berikutnya sesuai Mode Bracket yang aktif
+        function getNextTargetForMatch(roundIdx, matchIdx) {
+            if (currentBracketMode === 'leftright24') {
+                if (roundIdx === 0) {
+                    return { nextRound: 1, nextMatch: matchIdx, slot: 2 };
+                } else if (roundIdx === 1) {
+                    return { nextRound: 2, nextMatch: Math.floor(matchIdx / 2), slot: (matchIdx % 2 === 0) ? 1 : 2 };
+                } else if (roundIdx === 2) {
+                    return { nextRound: 3, nextMatch: 0, slot: matchIdx + 1 };
+                } else if (roundIdx === 3) {
+                    return { nextRound: 4, nextMatch: 0, slot: 1 };
+                } else if (roundIdx === 8) {
+                    return { nextRound: 7, nextMatch: matchIdx, slot: 2 };
+                } else if (roundIdx === 7) {
+                    return { nextRound: 6, nextMatch: Math.floor(matchIdx / 2), slot: (matchIdx % 2 === 0) ? 1 : 2 };
+                } else if (roundIdx === 6) {
+                    return { nextRound: 5, nextMatch: 0, slot: matchIdx + 1 };
+                } else if (roundIdx === 5) {
+                    return { nextRound: 4, nextMatch: 0, slot: 2 };
+                }
+                return null;
+            } else if (currentBracketMode === 'playin16') {
+                if (roundIdx === 0) {
+                    return { nextRound: 1, nextMatch: matchIdx, slot: 2 };
+                } else if (roundIdx < 4) {
+                    return {
+                        nextRound: roundIdx + 1,
+                        nextMatch: Math.floor(matchIdx / 2),
+                        slot: (matchIdx % 2 === 0) ? 1 : 2
+                    };
+                }
+                return null;
+            } else {
+                if (roundIdx === 0 || roundIdx === 1) {
+                    return {
+                        nextRound: roundIdx + 1,
+                        nextMatch: Math.floor(matchIdx / 2),
+                        slot: (matchIdx % 2 === 0) ? 1 : 2
+                    };
+                } else if (roundIdx === 2) {
+                    if (matchIdx === 0) return { nextRound: 3, nextMatch: 0, slot: 1 };
+                    if (matchIdx === 1) return { nextRound: 3, nextMatch: 0, slot: 2 };
+                    if (matchIdx === 2) return { nextRound: 4, nextMatch: 0, slot: 2 };
+                } else if (roundIdx === 3) {
+                    return { nextRound: 4, nextMatch: 0, slot: 1 };
+                }
+                return null;
+            }
+        }
+
+        // Menentukan pemenang suatu match & otomatis meloloskan ke babak selanjutnya
+        function setMatchWinner(roundIdx, matchIdx, teamSlot, silent = false, scoreData = null) {
+            if (!isAdmin) return false;
+            const match = bracketRounds[roundIdx]?.[matchIdx];
+            if (!match) return false;
+
+            const chosenTeam = teamSlot === 1 ? match.team1 : match.team2;
+            if (!chosenTeam || chosenTeam === 'TBD' || chosenTeam.includes('Menunggu') || chosenTeam.includes('Pemenang') || chosenTeam.includes('Juara Blok')) {
+                if (!silent) showToast('Slot tim ini masih belum terisi!');
+                return false;
+            }
+
+            if (scoreData) {
+                if (!Number.isInteger(scoreData.score1) || !Number.isInteger(scoreData.score2) ||
+                    scoreData.score1 < 0 || scoreData.score2 < 0 || scoreData.score1 === scoreData.score2) {
+                    if (!silent) showToast('Skor harus angka bulat, nol atau lebih, dan tidak boleh seri.');
+                    return false;
+                }
+                if (teamSlot !== (scoreData.score1 > scoreData.score2 ? 1 : 2)) {
+                    if (!silent) showToast('Pemenang harus sesuai skor yang lebih tinggi.');
+                    return false;
+                }
+                match.score1 = scoreData.score1;
+                match.score2 = scoreData.score2;
+            } else {
+                match.score1 = teamSlot === 1 ? 1 : 0;
+                match.score2 = teamSlot === 2 ? 1 : 0;
+            }
+            match.winner = teamSlot;
+
+            const isThirdPlaceMatch =
+                (currentBracketMode === 'leftright24' || currentBracketMode === 'playin16') &&
+                roundIdx === 4 && matchIdx === 1;
+            if (currentBracketMode === 'leftright24' && (roundIdx === 3 || roundIdx === 5)) {
+                const thirdPlaceMatch = bracketRounds[4]?.[1];
+                const losingTeam = teamSlot === 1 ? match.team2 : match.team1;
+                const losingSlot = roundIdx === 3 ? 'team1' : 'team2';
+                if (thirdPlaceMatch && thirdPlaceMatch[losingSlot] !== losingTeam) {
+                    thirdPlaceMatch[losingSlot] = losingTeam;
+                    thirdPlaceMatch.winner = null;
+                    thirdPlaceMatch.score1 = 0;
+                    thirdPlaceMatch.score2 = 0;
+                }
+            }
+            if (currentBracketMode === 'playin16' && roundIdx === 3) {
+                const thirdPlaceMatch = bracketRounds[4]?.[1];
+                const losingTeam = teamSlot === 1 ? match.team2 : match.team1;
+                const losingSlot = matchIdx === 0 ? 'team1' : 'team2';
+                if (thirdPlaceMatch && thirdPlaceMatch[losingSlot] !== losingTeam) {
+                    thirdPlaceMatch[losingSlot] = losingTeam;
+                    thirdPlaceMatch.winner = null;
+                    thirdPlaceMatch.score1 = 0;
+                    thirdPlaceMatch.score2 = 0;
+                }
+            }
+
+            const target = getNextTargetForMatch(roundIdx, matchIdx);
+            if (target && bracketRounds[target.nextRound]?.[target.nextMatch]) {
+                const nextMatchObj = bracketRounds[target.nextRound][target.nextMatch];
+                if (target.slot === 1) {
+                    nextMatchObj.team1 = chosenTeam;
+                } else {
+                    nextMatchObj.team2 = chosenTeam;
+                }
+                nextMatchObj.winner = null;
+                nextMatchObj.score1 = 0;
+                nextMatchObj.score2 = 0;
+            }
+
+            const isChampionshipMatch = currentBracketMode === 'leftright24'
+                ? roundIdx === 4 && matchIdx === 0
+                : roundIdx === bracketRounds.length - 1 && matchIdx === 0;
+            if (isChampionshipMatch) {
+                championsBySport[currentSport] = { team: chosenTeam, date: new Date().toISOString() };
+                renderChampionRecap();
+            } else if (!isThirdPlaceMatch) {
+                delete championsBySport[currentSport];
+                renderChampionRecap();
+            }
+            persistTournamentData();
+
+            if (!silent) {
+                renderBracketDOM();
+                showToast(isThirdPlaceMatch
+                    ? `${chosenTeam} meraih Juara 3!`
+                    : `${chosenTeam} menang ${match.score1}-${match.score2} dan lolos!`);
+            }
+            return true;
+        }
+
+        // Reset skor ke 0 tanpa menghapus peserta awal dan peserta BYE
+        function resetBracketResultsOnly() {
+            if (!isAdmin) return;
+            delete championsBySport[currentSport];
+            for (let r = 0; r < bracketRounds.length; r++) {
+                const isInitialRound = (currentBracketMode === 'leftright24') ? (r === 0 || r === 8) : (r === 0);
+                for (let m = 0; m < bracketRounds[r].length; m++) {
+                    const match = bracketRounds[r][m];
+                    match.winner = null;
+                    match.score1 = 0;
+                    match.score2 = 0;
+                    if (!isInitialRound) {
+                        if (currentBracketMode === 'playin16' && r === 1) {
+                            match.team2 = 'Pemenang Play-In';
+                        } else if (currentBracketMode === 'leftright24' && (r === 1 || r === 7)) {
+                            match.team1 = match.byeTeam || 'TBD';
+                            match.team2 = 'TBD';
+                        } else if (currentBracketMode === 'leftright24' && r === 4) {
+                            if (m === 0) {
+                                match.team1 = 'Juara Blok Kiri';
+                                match.team2 = 'Juara Blok Kanan';
+                            } else {
+                                match.team1 = 'TBD';
+                                match.team2 = 'TBD';
+                            }
+                        } else {
+                            match.team1 = 'TBD';
+                            match.team2 = 'TBD';
+                        }
+                    }
+                }
+            }
+            renderBracketDOM();
+            renderChampionRecap();
+            persistTournamentData();
+            showToast('Semua skor pertandingan di-reset ke 0!');
+        }
+
+        // ==========================================
+        // RENDER BAGAN PERTANDINGAN & GARIS KONEKTOR
+        // ==========================================
+        function teamInputValue(teamName) {
+            if (!teamName || teamName === 'TBD' || teamName.includes('belum diisi')) return '';
+            return teamName;
+        }
+
+        function saveTeamInput(roundIdx, matchIdx, slot, input) {
+            if (!isAdmin) return;
+            const name = input.value.trim();
+            const match = bracketRounds[roundIdx]?.[matchIdx];
+            if (!match) return;
+            const key = slot === 1 ? 'team1' : 'team2';
+            match[key] = name || 'Tim belum diisi';
+            match.winner = null;
+            match.score1 = 0;
+            match.score2 = 0;
+            persistTournamentData();
+        }
+
+        function getTeamRowAction(roundIdx, matchIdx, slot) {
+            if (!isAdmin) return '';
+            return `editBracketTeam(${roundIdx}, ${matchIdx}, ${slot})`;
+        }
+
+        function editBracketTeam(roundIdx, matchIdx, slot) {
+            if (!isAdmin) return;
+            const match = bracketRounds[roundIdx]?.[matchIdx];
+            if (!match) return;
+            const key = slot === 1 ? 'team1' : 'team2';
+            const currentName = match[key];
+            document.getElementById('team-edit-input').value =
+                !currentName || currentName === 'TBD' || currentName.includes('belum diisi') ? '' : currentName;
+            document.getElementById('team-edit-input').dataset.round = String(roundIdx);
+            document.getElementById('team-edit-input').dataset.match = String(matchIdx);
+            document.getElementById('team-edit-input').dataset.slot = String(slot);
+            document.getElementById('modal-team-edit').classList.remove('hidden');
+            document.getElementById('team-edit-input').focus();
+        }
+
+        function submitBracketTeam(event) {
+            event.preventDefault();
+            if (!isAdmin) return;
+            const input = document.getElementById('team-edit-input');
+            const roundIdx = Number(input.dataset.round);
+            const matchIdx = Number(input.dataset.match);
+            const slot = Number(input.dataset.slot);
+            const name = input.value.trim();
+            if (!name) {
+                showToast('Nama tim tidak boleh kosong.');
+                return;
+            }
+            const match = bracketRounds[roundIdx]?.[matchIdx];
+            if (!match) return;
+            const key = slot === 1 ? 'team1' : 'team2';
+            match[key] = name;
+            match.winner = null;
+            match.score1 = 0;
+            match.score2 = 0;
+            document.getElementById('modal-team-edit').classList.add('hidden');
+            renderBracketDOM();
+            persistTournamentData();
+            showToast('Nama tim berhasil diperbarui.');
+        }
+
+        function openTeamListModal() {
+            if (!isAdmin) return;
+            if (currentBracketMode !== 'leftright24') {
+                switchBracketMode('leftright24');
+            }
+            const names = [];
+            for (let m = 0; m < 4; m++) {
+                names.push(bracketRounds[0][m].team1);
+                names.push(bracketRounds[0][m].team2);
+            }
+            for (let m = 0; m < 4; m++) {
+                names.push(bracketRounds[8][m].team1);
+                names.push(bracketRounds[8][m].team2);
+            }
+            const container = document.getElementById('team-list-fields');
+            container.innerHTML = names.map((name, index) => `
+                <label class="text-xs font-bold text-gray-300">
+                    Tim ${index + 1}
+                    <input name="team-name-${index}" type="text" maxlength="80" value="${escapeHtml(
+                        name && name !== 'TBD' && !name.includes('belum diisi') ? name : ''
+                    )}" class="mt-1 w-full bg-[#1b1e26] border border-[#323644] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff6a00]" required>
+                </label>
+            `).join('');
+            document.getElementById('modal-team-list').classList.remove('hidden');
+        }
+
+        function submitTeamListModal(event) {
+            event.preventDefault();
+            if (!isAdmin) return;
+            const inputs = Array.from(document.querySelectorAll('#team-list-fields input'));
+            const names = inputs.map(input => input.value.trim());
+            if (names.some(name => !name) || new Set(names.map(name => name.toLowerCase())).size !== 24) {
+                showToast('Isi semua 24 nama tim dengan nama yang berbeda.');
+                return;
+            }
+            for (let m = 0; m < 4; m++) {
+                bracketRounds[0][m].team1 = names[m * 2];
+                bracketRounds[0][m].team2 = names[m * 2 + 1];
+            }
+            for (let m = 0; m < 4; m++) {
+                bracketRounds[8][m].team1 = names[8 + m * 2];
+                bracketRounds[8][m].team2 = names[8 + m * 2 + 1];
+            }
+            for (let r = 1; r < bracketRounds.length; r++) {
+                for (const match of bracketRounds[r]) {
+                    if (r === 4) continue;
+                    match.team1 = 'TBD';
+                    match.team2 = 'TBD';
+                    match.winner = null;
+                    match.score1 = 0;
+                    match.score2 = 0;
+                }
+            }
+            document.getElementById('modal-team-list').classList.add('hidden');
+            renderBracketDOM();
+            persistTournamentData();
+            showToast('24 nama tim berhasil disimpan.');
+        }
+
+        function renderBracketDOM() {
+            const nodesLayer = document.getElementById('bracket-nodes-layer');
+            const svgLayer = document.getElementById('bracket-svg-lines');
+            const stageEl = document.getElementById('bracket-canvas-stage');
+            if (!nodesLayer || !svgLayer) return;
+
+            ensureLeftRightThirdPlaceMatch();
+            ensurePlayInThirdPlaceMatch();
+            nodesLayer.innerHTML = '';
+            svgLayer.innerHTML = '';
+
+            // MODE KHUSUS KANAN-KIRI (BYE ke Babak 2, lalu bertemu di Grand Final)
+            if (currentBracketMode === 'leftright24') {
+                const CARD_WIDTH = 200;
+                const CARD_HEIGHT = 86;
+                const COL_X = [14, 238, 462, 686, 910, 1134, 1358, 1582, 1806];
+                const TOP_OFFSET = 28;
+                const STEP_Y = 126;
+
+                if (stageEl) {
+                    stageEl.style.width = '2030px';
+                    stageEl.style.height = '670px';
+                }
+
+                const coords = Array.from({ length: 9 }, () => []);
+
+                // 1. Babak 1 pada kedua sisi
+                for (let m = 0; m < 4; m++) {
+                    const y = TOP_OFFSET + m * STEP_Y;
+                    coords[0][m] = { x: COL_X[0], y, centerY: y + CARD_HEIGHT / 2 };
+                    coords[8][m] = { x: COL_X[8], y, centerY: y + CARD_HEIGHT / 2 };
+                }
+
+                // 2. Babak 2: satu pemenang Babak 1 menghadapi satu peserta BYE
+                for (let m = 0; m < 4; m++) {
+                    const y = TOP_OFFSET + m * STEP_Y;
+                    coords[1][m] = { x: COL_X[1], y, centerY: y + CARD_HEIGHT / 2 };
+                    coords[7][m] = { x: COL_X[7], y, centerY: y + CARD_HEIGHT / 2 };
+                }
+
+                // 3. Semifinal dan final blok berada di kolom terpisah
+                const leftSemiY1 = (coords[1][0].y + coords[1][1].y) / 2;
+                const leftSemiY2 = (coords[1][2].y + coords[1][3].y) / 2;
+                const rightSemiY1 = (coords[7][0].y + coords[7][1].y) / 2;
+                const rightSemiY2 = (coords[7][2].y + coords[7][3].y) / 2;
+                const finalBlockY = (leftSemiY1 + leftSemiY2) / 2;
+                coords[2][0] = { x: COL_X[2], y: leftSemiY1, centerY: leftSemiY1 + CARD_HEIGHT / 2 };
+                coords[2][1] = { x: COL_X[2], y: leftSemiY2, centerY: leftSemiY2 + CARD_HEIGHT / 2 };
+                coords[3][0] = { x: COL_X[3], y: finalBlockY, centerY: finalBlockY + CARD_HEIGHT / 2 };
+                coords[6][0] = { x: COL_X[6], y: rightSemiY1, centerY: rightSemiY1 + CARD_HEIGHT / 2 };
+                coords[6][1] = { x: COL_X[6], y: rightSemiY2, centerY: rightSemiY2 + CARD_HEIGHT / 2 };
+                coords[5][0] = { x: COL_X[5], y: finalBlockY, centerY: finalBlockY + CARD_HEIGHT / 2 };
+
+                // 4. Grand final di tengah
+                const grandFinalY = finalBlockY;
+                coords[4][0] = { x: COL_X[4], y: grandFinalY, centerY: grandFinalY + CARD_HEIGHT / 2 };
+                coords[4][1] = {
+                    x: COL_X[4],
+                    y: grandFinalY + CARD_HEIGHT + 50,
+                    centerY: grandFinalY + CARD_HEIGHT + 50 + CARD_HEIGHT / 2
+                };
+
+                // Render seluruh kartu pertandingan
+                for (let r = 0; r < 9; r++) {
+                    const matches = bracketRounds[r];
+                    for (let m = 0; m < matches.length; m++) {
+                        const match = matches[m];
+                        const { x, y } = coords[r][m];
+
+                        const q = currentSearchQuery.trim().toLowerCase();
+                        const isSearched = q.length > 0 && (
+                            match.team1.toLowerCase().includes(q) ||
+                            match.team2.toLowerCase().includes(q)
+                        );
+
+                        const hasOrangeGlow = match.isGrandFinal || (match.winner !== null && (r !== 0 && r !== 8 || match.highlightStyle === 'orange'));
+
+                        const cardEl = document.createElement('div');
+                        cardEl.className = `match-card ${hasOrangeGlow ? 'active-glow' : ''} ${isSearched ? 'search-match' : ''}`;
+                        cardEl.style.width = `${CARD_WIDTH}px`;
+                        cardEl.style.position = 'absolute';
+                        cardEl.style.left = `${x}px`;
+                        cardEl.style.top = `${y}px`;
+
+                        const t1WinnerClass = match.winner === 1
+                            ? (match.highlightStyle === 'orange' ? 'winner-orange' : 'winner-white')
+                            : '';
+                        const t2WinnerClass = match.winner === 2
+                            ? (match.highlightStyle === 'orange' ? 'winner-orange' : 'winner-white')
+                            : '';
+
+                        cardEl.innerHTML = `
+                            <div class="match-header ${match.isGrandFinal ? '!bg-[#2b190d] !text-[#ffae00] !border-[#5c3515]' : ''}">
+                                <span class="truncate">${match.label}</span>
+                            </div>
+                            <div class="team-row ${isAdmin ? '' : 'read-only'} ${t1WinnerClass}" onclick="${getTeamRowAction(r, m, 1)}">
+                                ${isAdmin
+                                    ? `<input class="team-name-input" value="${escapeHtml(teamInputValue(match.team1))}" placeholder="Masukkan nama tim" maxlength="80" onclick="event.stopPropagation()" onchange="saveTeamInput(${r}, ${m}, 1, this)" aria-label="Nama tim 1">`
+                                    : `<span class="truncate pr-2">${escapeHtml(match.team1)}</span>`}
+                                <span class="score-box">${match.score1}</span>
+                            </div>
+                            <div class="team-row ${isAdmin ? '' : 'read-only'} ${t2WinnerClass}" onclick="${getTeamRowAction(r, m, 2)}">
+                                ${isAdmin
+                                    ? `<input class="team-name-input" value="${escapeHtml(teamInputValue(match.team2))}" placeholder="Masukkan nama tim" maxlength="80" onclick="event.stopPropagation()" onchange="saveTeamInput(${r}, ${m}, 2, this)" aria-label="Nama tim 2">`
+                                    : `<span class="truncate pr-2">${escapeHtml(match.team2)}</span>`}
+                                <span class="score-box">${match.score2}</span>
+                            </div>
+                        `;
+
+                        nodesLayer.appendChild(cardEl);
+                    }
+                }
+
+                // Tambahkan Banner Piala Kejuaraan di atas Kartu Grand Final Tengah
+                const gfCoord = coords[4][0];
+                const championTeam = bracketRounds[4][0].winner === 1
+                    ? bracketRounds[4][0].team1
+                    : (bracketRounds[4][0].winner === 2 ? bracketRounds[4][0].team2 : 'Menunggu Juara');
+
+                const trophyBanner = document.createElement('div');
+                trophyBanner.style.position = 'absolute';
+                trophyBanner.style.left = `${gfCoord.x}px`;
+                trophyBanner.style.top = `${gfCoord.y - 160}px`;
+                trophyBanner.style.width = `${CARD_WIDTH}px`;
+                trophyBanner.className = 'bg-[#17120e] border-2 border-[#ff7300] rounded-2xl p-3 text-center orange-glow flex flex-col items-center';
+                trophyBanner.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl bg-[#29190c] border border-[#5c3616] flex items-center justify-center text-[#ffae00] mb-1.5">
+                        <i class="fa-solid fa-trophy text-lg"></i>
+                    </div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-[#ff8c00]">CHAMPION MLBB CLASSMEAT VOL.1</div>
+                    <div class="text-sm font-black text-white mt-0.5 truncate max-w-full">${escapeHtml(championTeam)}</div>
+                `;
+                nodesLayer.appendChild(trophyBanner);
+
+                // Gambar Garis Konektor SVG dari Kiri ke Tengah & dari Kanan ke Tengah
+                let svgPathsHTML = `
+                    <defs>
+                        <filter id="orangeLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="3" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                `;
+
+                for (let r = 0; r < 9; r++) {
+                    if (r === 4) continue;
+                    const matches = bracketRounds[r];
+                    for (let m = 0; m < matches.length; m++) {
+                        const match = matches[m];
+                        const target = getNextTargetForMatch(r, m);
+                        if (!target) continue;
+
+                        const isLeftSide = r < 4;
+                        const src = coords[r][m];
+                        const dst = coords[target.nextRound][target.nextMatch];
+
+                        const isWinnerPath = match.winner !== null;
+                        const strokeColor = isWinnerPath ? '#ff7300' : '#4a4e5c';
+                        const strokeWidth = isWinnerPath ? '2.5' : '1.5';
+                        const filterAttr = isWinnerPath ? 'filter="url(#orangeLineGlow)"' : '';
+
+                        let d = '';
+                        if (target.nextRound === r) {
+                            const sideX = isLeftSide ? (src.x + CARD_WIDTH + 12) : (src.x - 12);
+                            const startX = isLeftSide ? (src.x + CARD_WIDTH) : src.x;
+                            const endX = isLeftSide ? (dst.x + CARD_WIDTH) : dst.x;
+                            d = `M ${startX} ${src.centerY} L ${sideX} ${src.centerY} L ${sideX} ${dst.centerY} L ${endX} ${dst.centerY}`;
+                        } else if (isLeftSide) {
+                            const startX = src.x + CARD_WIDTH;
+                            const startY = src.centerY;
+                            const endX = dst.x;
+                            const endY = dst.centerY;
+                            const midX = startX + (endX - startX) / 2;
+                            d = `M ${startX} ${startY} L ${midX} ${startY} L ${midX} ${endY} L ${endX} ${endY}`;
+                        } else {
+                            const startX = src.x;
+                            const startY = src.centerY;
+                            const endX = dst.x + CARD_WIDTH;
+                            const endY = dst.centerY;
+                            const midX = startX - (startX - endX) / 2;
+                            d = `M ${startX} ${startY} L ${midX} ${startY} L ${midX} ${endY} L ${endX} ${endY}`;
+                        }
+
+                        svgPathsHTML += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${filterAttr} />`;
+                    }
+                }
+
+                const thirdPlace = coords[4][1];
+                const leftFinal = coords[3][0];
+                const rightFinal = coords[5][0];
+                const leftRouteX = leftFinal.x + CARD_WIDTH + 10;
+                const rightRouteX = rightFinal.x - 10;
+                svgPathsHTML += `<path d="M ${leftFinal.x + CARD_WIDTH} ${leftFinal.centerY} L ${leftRouteX} ${leftFinal.centerY} L ${leftRouteX} ${thirdPlace.centerY} L ${thirdPlace.x} ${thirdPlace.centerY}" fill="none" stroke="#7b624a" stroke-width="1.5" stroke-dasharray="6 5" />`;
+                svgPathsHTML += `<path d="M ${rightFinal.x} ${rightFinal.centerY} L ${rightRouteX} ${rightFinal.centerY} L ${rightRouteX} ${thirdPlace.centerY} L ${thirdPlace.x + CARD_WIDTH} ${thirdPlace.centerY}" fill="none" stroke="#7b624a" stroke-width="1.5" stroke-dasharray="6 5" />`;
+
+                svgLayer.innerHTML = svgPathsHTML;
+                return;
+            }
+
+            // MODE STANDAR KIRI-KE-KANAN (direct24, playin16, gradeleague)
+            const CARD_WIDTH = 220;
+            const CARD_HEIGHT = 86;
+            const COL_X = [16, 290, 564, 838, 1112];
+            const TOP_OFFSET = 20;
+
+            const r1Count = bracketRounds[0].length;
+            const BASE_STEP_Y = r1Count === 8 ? 115 : 95;
+            if (stageEl) {
+                stageEl.style.width = '1360px';
+                stageEl.style.height = r1Count === 8 ? '960px' : '1180px';
+            }
+
+            const coords = [];
+
+            for (let r = 0; r < bracketRounds.length; r++) {
+                coords[r] = [];
+                const matches = bracketRounds[r];
+                for (let m = 0; m < matches.length; m++) {
+                    const x = COL_X[r];
+                    let y = 0;
+
+                    if (r === 0) {
+                        y = TOP_OFFSET + m * BASE_STEP_Y;
+                    } else if (currentBracketMode === 'playin16' && r === 1) {
+                        y = coords[0][m].y;
+                    } else if (currentBracketMode === 'playin16' && r === 4) {
+                        const semifinalCenterY = (coords[3][0].y + coords[3][1].y) / 2;
+                        y = m === 0
+                            ? semifinalCenterY
+                            : semifinalCenterY + CARD_HEIGHT + 42;
+                    } else if (currentBracketMode !== 'playin16' && r === 3) {
+                        y = (coords[2][0].y + coords[2][1].y) / 2;
+                    } else if (currentBracketMode !== 'playin16' && r === 4) {
+                        y = (coords[3][0].y + coords[2][2].y) / 2;
+                    } else {
+                        const prevA = coords[r - 1][m * 2].y;
+                        const prevB = coords[r - 1][m * 2 + 1].y;
+                        y = (prevA + prevB) / 2;
+                    }
+
+                    coords[r][m] = { x, y, centerY: y + CARD_HEIGHT / 2 };
+                }
+            }
+
+            for (let r = 0; r < bracketRounds.length; r++) {
+                const matches = bracketRounds[r];
+                for (let m = 0; m < matches.length; m++) {
+                    const match = matches[m];
+                    const { x, y } = coords[r][m];
+
+                    const q = currentSearchQuery.trim().toLowerCase();
+                    const isSearched = q.length > 0 && (
+                        match.team1.toLowerCase().includes(q) ||
+                        match.team2.toLowerCase().includes(q)
+                    );
+
+                    const hasOrangeGlow = (match.winner !== null && (r >= 1 || match.highlightStyle === 'orange'));
+
+                    const cardEl = document.createElement('div');
+                    cardEl.className = `match-card ${hasOrangeGlow ? 'active-glow' : ''} ${isSearched ? 'search-match' : ''}`;
+                    cardEl.style.width = `${CARD_WIDTH}px`;
+                    cardEl.style.position = 'absolute';
+                    cardEl.style.left = `${x}px`;
+                    cardEl.style.top = `${y}px`;
+
+                    const t1WinnerClass = match.winner === 1
+                        ? (match.highlightStyle === 'orange' ? 'winner-orange' : 'winner-white')
+                        : '';
+                    const t2WinnerClass = match.winner === 2
+                        ? (match.highlightStyle === 'orange' ? 'winner-orange' : 'winner-white')
+                        : '';
+
+                    cardEl.innerHTML = `
+                        <div class="match-header">
+                            <span>${match.label}</span>
+                        </div>
+                        <div class="team-row ${isAdmin ? '' : 'read-only'} ${t1WinnerClass}" onclick="${getTeamRowAction(r, m, 1)}">
+                            ${isAdmin
+                                ? `<input class="team-name-input" value="${escapeHtml(teamInputValue(match.team1))}" placeholder="Masukkan nama tim" maxlength="80" onclick="event.stopPropagation()" onchange="saveTeamInput(${r}, ${m}, 1, this)" aria-label="Nama tim 1">`
+                                : `<span class="truncate pr-2">${escapeHtml(match.team1)}</span>`}
+                            <span class="score-box">${match.score1}</span>
+                        </div>
+                        <div class="team-row ${isAdmin ? '' : 'read-only'} ${t2WinnerClass}" onclick="${getTeamRowAction(r, m, 2)}">
+                            ${isAdmin
+                                ? `<input class="team-name-input" value="${escapeHtml(teamInputValue(match.team2))}" placeholder="Masukkan nama tim" maxlength="80" onclick="event.stopPropagation()" onchange="saveTeamInput(${r}, ${m}, 2, this)" aria-label="Nama tim 2">`
+                                : `<span class="truncate pr-2">${escapeHtml(match.team2)}</span>`}
+                            <span class="score-box">${match.score2}</span>
+                        </div>
+                    `;
+
+                    nodesLayer.appendChild(cardEl);
+                }
+            }
+
+            let svgPathsHTML = `
+                <defs>
+                    <filter id="orangeLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+            `;
+
+            for (let r = 0; r < bracketRounds.length - 1; r++) {
+                const matches = bracketRounds[r];
+                for (let m = 0; m < matches.length; m++) {
+                    const match = matches[m];
+                    const target = getNextTargetForMatch(r, m);
+                    if (!target) continue;
+
+                    const startX = coords[r][m].x + CARD_WIDTH;
+                    const startY = coords[r][m].centerY;
+                    const endX = coords[target.nextRound][target.nextMatch].x;
+                    const endY = coords[target.nextRound][target.nextMatch].centerY;
+                    const midX = startX + (COL_X[r + 1] - startX) / 2;
+
+                    const isWinnerPath = match.winner !== null;
+                    const strokeColor = isWinnerPath ? '#ff7300' : '#4a4e5c';
+                    const strokeWidth = isWinnerPath ? '2.5' : '1.5';
+                    const filterAttr = isWinnerPath ? 'filter="url(#orangeLineGlow)"' : '';
+
+                    const d = `M ${startX} ${startY} L ${midX} ${startY} L ${midX} ${endY} L ${endX} ${endY}`;
+                    svgPathsHTML += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${filterAttr} />`;
+                }
+            }
+
+            if (currentBracketMode === 'playin16' && coords[4][1]) {
+                const thirdPlace = coords[4][1];
+                [coords[3][0], coords[3][1]].forEach(semifinal => {
+                    const startX = semifinal.x + CARD_WIDTH;
+                    const endX = thirdPlace.x;
+                    const midX = startX + (endX - startX) / 2;
+                    const d = `M ${startX} ${semifinal.centerY} L ${midX} ${semifinal.centerY} L ${midX} ${thirdPlace.centerY} L ${endX} ${thirdPlace.centerY}`;
+                    svgPathsHTML += `<path d="${d}" fill="none" stroke="#7b624a" stroke-width="1.5" stroke-dasharray="6 5" />`;
+                });
+            }
+
+            svgLayer.innerHTML = svgPathsHTML;
+        }
+
+        // ==========================================
+        // NAVIGATION & SEARCH & MODALS
+        // ==========================================
+        function switchView(viewName) {
+            if (viewName === 'wheel') viewName = 'bracket';
+            const views = ['hub', 'bracket'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                const navBtn = document.getElementById(`nav-${v}`);
+                if (el) {
+                    if (v === viewName) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+                if (navBtn) {
+                    if (v === viewName) {
+                        navBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-[#ff6a00] text-white';
+                    } else {
+                        navBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-[#1b1d23] text-gray-300 hover:text-white border border-[#2c2f3a]';
+                    }
+                }
+            });
+
+            if (viewName === 'bracket') {
+                renderBracketDOM();
+            }
+        }
+
+        function handleSearchTeam(query) {
+            currentSearchQuery = query;
+            renderBracketDOM();
+        }
+
+        function openReportModal(roundIdx = null, matchIdx = null) {
+            if (!isAdmin) return;
+            const selectEl = document.getElementById('reportMatchSelect');
+            selectEl.innerHTML = '';
+
+            bracketRounds.forEach((roundMatches, rIdx) => {
+                roundMatches.forEach((m, mIdx) => {
+                    const opt = document.createElement('option');
+                    opt.value = `${rIdx}-${mIdx}`;
+                    opt.textContent = `${m.label} (${m.team1} vs ${m.team2})`;
+                    selectEl.appendChild(opt);
+                });
+            });
+
+            if (roundIdx !== null && matchIdx !== null) selectEl.value = `${roundIdx}-${matchIdx}`;
+            populateReportTeams();
+            document.getElementById('modal-report').classList.remove('hidden');
+        }
+
+        function populateReportTeams() {
+            const val = document.getElementById('reportMatchSelect').value;
+            if (!val) return;
+            const [rIdx, mIdx] = val.split('-').map(Number);
+            const match = bracketRounds[rIdx][mIdx];
+            const container = document.getElementById('reportTeamsChoice');
+
+            document.getElementById('report-description').textContent = 'Masukkan jumlah map yang dimenangkan. Skor lebih tinggi menentukan pemenang.';
+            document.getElementById('report-teams-label').textContent = 'Skor peserta';
+            container.innerHTML = '';
+            container.classList.add('hidden');
+            document.getElementById('report-score-entry').classList.remove('hidden');
+            document.getElementById('report-team1-label').textContent = match.team1;
+            document.getElementById('report-team2-label').textContent = match.team2;
+            document.getElementById('report-score1').value = match.score1 || '';
+            document.getElementById('report-score2').value = match.score2 || '';
+        }
+
+        function submitModalWinner(rIdx, mIdx, slot) {
+            if (setMatchWinner(rIdx, mIdx, slot)) {
+                closeModals();
+                switchView('bracket');
+            }
+        }
+
+        function submitReportScore() {
+            if (!isAdmin) return;
+            const selected = document.getElementById('reportMatchSelect').value;
+            if (!selected) return;
+            const [rIdx, mIdx] = selected.split('-').map(Number);
+            const score1Input = document.getElementById('report-score1');
+            const score2Input = document.getElementById('report-score2');
+            if (!score1Input.value.trim() || !score2Input.value.trim()) {
+                showToast('Isi skor untuk kedua peserta.');
+                return;
+            }
+            const score1 = Number(score1Input.value);
+            const score2 = Number(score2Input.value);
+            if (!Number.isInteger(score1) || !Number.isInteger(score2) || score1 < 0 || score2 < 0) {
+                showToast('Skor harus angka bulat nol atau lebih.');
+                return;
+            }
+            if (score1 === score2) {
+                showToast('Skor seri; masukkan hasil penentuan pemenang terlebih dahulu.');
+                return;
+            }
+            const winnerSlot = score1 > score2 ? 1 : 2;
+            if (setMatchWinner(rIdx, mIdx, winnerSlot, false, { score1, score2 })) {
+                closeModals();
+                switchView('bracket');
+            }
+        }
+
+        function openScheduleModal() {
+            document.getElementById('modal-info-title').innerHTML = `<i class="fa-solid fa-calendar-days text-[#ff6a00]"></i> Jadwal Tanding MLBB CLASSMEAT VOL.1`;
+            document.getElementById('modal-info-body').innerHTML = `
+                <div class="bg-[#1a1c23] p-3 rounded-xl border border-[#2b2e39] flex justify-between">
+                    <span class="font-bold text-white">Babak 1 (Blok Kiri & Blok Kanan)</span>
+                    <span class="text-[#ff8c00] font-bold">20:00 WIB</span>
+                </div>
+                <div class="bg-[#1a1c23] p-3 rounded-xl border border-[#2b2e39] flex justify-between">
+                    <span class="font-bold text-white">Babak 2 (Blok Kiri & Blok Kanan)</span>
+                    <span class="text-[#ff8c00] font-bold">20:40 WIB</span>
+                </div>
+                <div class="bg-[#1a1c23] p-3 rounded-xl border border-[#2b2e39] flex justify-between">
+                    <span class="font-bold text-white">Semifinal Blok Kiri & Kanan</span>
+                    <span class="text-[#ff8c00] font-bold">21:15 WIB</span>
+                </div>
+                <div class="bg-[#1a1c23] p-3 rounded-xl border border-[#2b2e39] flex justify-between">
+                    <span class="font-bold text-white">Final Blok Kiri & Kanan</span>
+                    <span class="text-[#ff8c00] font-bold">21:50 WIB</span>
+                </div>
+                <div class="bg-[#1a1c23] p-3 rounded-xl border border-[#2b2e39] flex justify-between">
+                    <span class="font-bold text-white">Grand Final (Juara Kiri vs Juara Kanan)</span>
+                    <span class="text-[#ff8c00] font-bold">22:30 WIB</span>
+                </div>
+            `;
+            document.getElementById('modal-info').classList.remove('hidden');
+        }
+
+        function openRulesModal() {
+            document.getElementById('modal-info-title').innerHTML = `<i class="fa-solid fa-file-lines text-[#ff6a00]"></i> Peraturan & Panduan Turnamen`;
+            document.getElementById('modal-info-body').innerHTML = `
+                <p>1. Turnamen hanya menggunakan cabang Mobile Legends (MLBB).</p>
+                <p>2. Penonton dapat membuka bagan dan rekap juara. Hanya admin yang dapat mengisi tim dan mengubah hasil.</p>
+                <p>3. Klik setiap slot tim pada bagan untuk mengisi nama secara manual. Laporkan hasil untuk menentukan pemenang.</p>
+                <p>4. Hasil disimpan di server dan disinkronkan kepada pengunjung.</p>
+            `;
+            document.getElementById('modal-info').classList.remove('hidden');
+        }
+
+        function closeModals() {
+            document.getElementById('modal-report').classList.add('hidden');
+            document.getElementById('modal-info').classList.add('hidden');
+            document.getElementById('modal-admin-login').classList.add('hidden');
+            document.getElementById('modal-team-edit').classList.add('hidden');
+            document.getElementById('modal-team-list').classList.add('hidden');
+            const codeModal = document.getElementById('modal-source-code');
+            if (codeModal) codeModal.classList.add('hidden');
+        }
+
+        let activeCodeTab = 'all';
+
+        function openSourceCodeModal() {
+            document.getElementById('modal-source-code').classList.remove('hidden');
+            switchCodeTab('all');
+        }
+
+        function switchCodeTab(tabName) {
+            activeCodeTab = tabName;
+            ['all', 'html', 'css', 'js'].forEach(t => {
+                const btn = document.getElementById(`tab-code-${t}`);
+                if (!btn) return;
+                if (t === tabName) {
+                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#ff6a00] text-white transition';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1b1e26] text-gray-300 border border-[#2e323e] hover:text-white transition';
+                }
+            });
+
+            const styleContent = document.querySelector('style')?.innerHTML.trim() || '';
+            const scripts = document.querySelectorAll('script');
+            const mainJsContent = scripts[scripts.length - 1]?.innerHTML.trim() || '';
+
+            const textarea = document.getElementById('sourceCodeTextarea');
+            if (tabName === 'css') {
+                textarea.value = `/* === FILE: style.css === */\n\n${styleContent}`;
+            } else if (tabName === 'js') {
+                textarea.value = `// === FILE: script.js ===\n\n${mainJsContent}`;
+            } else if (tabName === 'html') {
+                const cloneBody = document.body.cloneNode(true);
+                const cloneScripts = cloneBody.querySelectorAll('script');
+                cloneScripts.forEach(s => s.remove());
+                textarea.value = `<!DOCTYPE html>\n<html lang="id" class="dark">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Tournament Hub & Bracket - MLBB CLASSMEAT VOL.1</title>\n    <script src="https://cdn.tailwindcss.com"><\/script>\n    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\n    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">\n    <link rel="stylesheet" href="style.css">\n</head>\n<body class="min-h-screen flex flex-col">\n${cloneBody.innerHTML.trim()}\n    <script src="script.js"><\/script>\n</body>\n</html>`;
+            } else {
+                textarea.value = `<!DOCTYPE html>\n` + document.documentElement.outerHTML;
+            }
+        }
+
+        function copyActiveCodeBox() {
+            const textarea = document.getElementById('sourceCodeTextarea');
+            textarea.select();
+            document.execCommand('copy');
+            showToast('Kode berhasil disalin ke Clipboard!');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Jalankan saat halaman selesai dimuat
+        window.onload = async function () {
+            setupBracketScrollSync();
+            if (SERVER_MODE) {
+                await initializeServerMode();
+                return;
+            }
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    applySharedTournamentState(state);
+                } else {
+                    initBracketStructure(true);
+                }
+            } catch (error) {
+                console.error('Gagal memuat data turnamen lokal:', error);
+                showToast('Data lokal turnamen tidak dapat dibaca.');
+                initBracketStructure(true);
+            }
+            document.getElementById('sport-select').value = currentSport;
+            updateBracketModeControls();
+            renderChampionRecap();
+            applyAccessMode();
+        };
+
+        function setupBracketScrollSync() {
+            const headerScroll = document.getElementById('rounds-header-scroll');
+            const bracketScroll = document.getElementById('bracket-scroll-container');
+            if (!headerScroll || !bracketScroll) return;
+
+            let syncing = false;
+            const syncScroll = (source, target) => {
+                if (syncing) return;
+                const maxScroll = Math.min(
+                    headerScroll.scrollWidth - headerScroll.clientWidth,
+                    bracketScroll.scrollWidth - bracketScroll.clientWidth
+                );
+                const scrollLeft = Math.min(source.scrollLeft, maxScroll);
+                if (headerScroll.scrollLeft === scrollLeft && bracketScroll.scrollLeft === scrollLeft) return;
+                syncing = true;
+                headerScroll.scrollLeft = scrollLeft;
+                bracketScroll.scrollLeft = scrollLeft;
+                requestAnimationFrame(() => { syncing = false; });
+            };
+
+            headerScroll.addEventListener('scroll', () => syncScroll(headerScroll, bracketScroll), { passive: true });
+            bracketScroll.addEventListener('scroll', () => syncScroll(bracketScroll, headerScroll), { passive: true });
+        }
+    </script>
+</body>
+</html>
